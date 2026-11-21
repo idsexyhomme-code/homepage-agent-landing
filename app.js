@@ -2112,10 +2112,10 @@ const adLandingPages = {
       "스토어가 없는 농장은 개설 순서 · 첫 상품 사진 목록",
       "카톡 또는 메일 회신"
     ],
-    // [slug, 분류, 업체, 제목, 카드 한 줄] — projectCaseCard 그대로(/cases/<slug>/ 연결, assets/cases/<slug>/01.jpg)
+    // [slug, 분류, 업체, 제목, 카드 한 줄] — projectCaseCard 그대로(/cases/<slug>/ 새 탭, assets/cases/<slug>/01.jpg)
+    // jeju-farm-food-detail-page(농산물 · 식품 상세페이지)는 형 확인 전까지 뺌 — 원 의뢰처 게재 확인 미완 · 상품 컷 실촬영 여부 미확인
     cases: [
       ["jeju-citrus-brand-store-instagram", "print", "제우스 · 달다린", "감귤 브랜드 쇼핑몰 · 상세페이지 · 인스타그램", "상세페이지 18장 · 쇼핑몰 PC · 모바일 화면 · 인스타 하이라이트 7종"],
-      ["jeju-farm-food-detail-page", "print", "", "농산물 · 식품 상세페이지", "감귤 · 레드향 · 콜라비 · 단호박 · 고춧가루 5종 · 옵션 비교표"],
       ["jeju-smartstore-1on1-class", "class", "", "스마트스토어 1:1 실전 수업", "감귤 유통 법인 · 방문 6회 · 상품 등록부터 배송 설정까지"],
       ["jeju-agri-brand-leaflet", "print", "제우스", "농업 브랜드 인증 · 리플렛 디자인", "타이벡 재배인증 3단 리플렛 · 과수원 관리 리플렛 4색 시안"],
       ["order-service-launch-detail-page", "print", "산지로", "주문 정리 서비스 런칭 콘텐츠", "펀딩 상세페이지 15개 섹션 · 실사용 녹화 비교 · 택배 대리점 제안서 11쪽"]
@@ -2139,20 +2139,27 @@ const adLandingPages = {
       ["비용은 어떻게 정해지나요?", "정해진 가격표 대신, 진단에서 고른 항목과 품목 수에 맞춰 견적을 드립니다. 상세페이지 1종부터 스토어 · 인스타까지 필요한 만큼만 정하시면 됩니다."],
       ["산지로와는 어떤 사이인가요?", "같은 팀이 함께 운영합니다. 산지로는 카톡 주문을 송장 엑셀로 바꿔 드리고, 비디오 로스터리는 상세페이지 · 스토어 · 인스타 제작을 맡습니다. 산지로를 쓰지 않으셔도 신청하실 수 있습니다."]
     ],
-    // 견적 폼 덮어쓰기 — 공용 문구의 영상 전제·예산 예시(금액) 제거. {name: [라벨, 예시]} · 메일 본문 라벨도 같은 값
+    // 견적 폼 덮어쓰기 — 공용 문구의 영상 전제·예산 예시(금액) 제거. {name: [라벨, 예시, (형식)]} · 메일 본문 라벨도 같은 값
+    // 폰 폭(320~360)에서 글자가 잘리지 않게 예시는 짧게, 미리 입력되는 qn_service는 두 줄 칸(textarea)
     formFields: {
       qn_name: ["이름 / 농장명", "김민지 / 제주 ○○농장"],
-      qn_service: ["필요한 항목", "상세페이지 / 스마트스토어 / 쇼핑몰 화면 / 인스타그램"],
-      qn_goal: ["진단받을 스토어 · 상품", "예: 레드향 3kg · 5kg 상품 / 스토어 없음 · 감귤 판매 예정"],
+      qn_contact: ["연락처 (전화 또는 이메일)", "010-0000-0000 또는 이메일"],
+      qn_service: ["필요한 항목", "상세페이지 / 스마트스토어 / 인스타그램", "textarea"],
+      qn_goal: ["진단받을 스토어 · 상품", "예: 레드향 3kg / 스토어 없음"],
       qn_reference: ["지금 쓰는 스토어 · 상세페이지 링크", "예: 스마트스토어 상품 주소"],
-      qn_assets: ["보유 자료", "상품 사진 있음 / 밭 · 수확 사진 있음 / 자료 없음"],
+      qn_assets: ["보유 자료", "상품 사진 / 밭 사진 / 없음"],
       qn_plan: ["희망 일정", "예: 12월 출하 전 / 미정"],
-      qn_message: ["문의 내용", "예: 상세페이지 첫 화면 · 옵션 구성 점검"]
+      qn_message: ["문의 내용", "예: 상세페이지 첫 화면 · 옵션 점검"]
     },
+    formLabel: "무료 진단 신청",
     formSubject: "[Video Roastery] 농장 상세페이지·스마트스토어 무료 진단 신청",
     formIntro: "안녕하세요. 농장 상세페이지·스마트스토어 무료 진단 신청드립니다.",
     formSubmit: "무료 진단 신청",
-    formHint: "제출 즉시 접수 · 상품 사진은 링크로 · 전송 오류 시 ‘내용 복사하기’"
+    formCopy: "내용 복사",
+    formCopied: "복사 완료 ✓ · 메일 붙여넣기",
+    formPrompt: "신청 내용 복사",
+    formHint: "제출 즉시 접수 · 상품 사진은 링크로 · 전송 오류 시 ‘내용 복사’",
+    formSent: "<strong>접수 완료 ✓</strong><br>진단 정리본 · 카톡 또는 메일 회신"
   }
 };
 
@@ -2253,7 +2260,7 @@ function farmLandingPage(d) {
   const faq = d.faq.map(([q, a]) => `<details class="en-faq-item"><summary><span>${q}</span><span class="en-faq-mk" aria-hidden="true">+</span></summary><p>${a}</p></details>`).join("");
   return `
     <a class="skip-link" href="#main">본문 바로가기</a>
-    <div class="en-page basic-ko">
+    <div class="en-page basic-ko farm-page">
       <header class="en-bar en-bar--ink">
         <a class="en-wm" href="${routeHref()}">VIDEO ROASTERY<sup>®</sup></a>
         <nav class="en-nav" aria-label="메뉴"><a href="#work">제작 사례</a><a href="#how">진행 순서</a><a href="#contact">무료 진단</a></nav>
@@ -2276,8 +2283,8 @@ function farmLandingPage(d) {
 
         <section class="en-services" id="work">
           <div class="en-sec-head"><span>농장 · 식품 제작 사례</span><span>(${String(d.cases.length).padStart(2, "0")})</span></div>
-          <div class="ko-case-rail">
-          ${d.cases.map((c) => projectCaseCard(c)).join("")}
+          <div class="ko-case-rail farm-case-rail">
+          ${d.cases.map((c) => projectCaseCard(c, "ko", true)).join("")}
           </div>
         </section>
 
@@ -2307,7 +2314,7 @@ function farmLandingPage(d) {
             <h2>${d.cta}</h2>
             <p class="cta-note">스마트스토어 · 상세페이지 링크 하나 · 스토어가 없으면 품목과 사진 몇 장</p>
             <p class="contact-trust">고칠 점 우선순위 정리본 · 카톡 또는 메일 회신 · 산지로 미사용 농장도 신청 가능</p>
-            ${quoteForm({ fields: d.formFields, submit: d.formSubmit, hint: d.formHint })}
+            ${quoteForm({ fields: d.formFields, submit: d.formSubmit, hint: d.formHint, label: d.formLabel, copy: d.formCopy, post: true })}
           </div>
         </section>
       </main>
@@ -2541,11 +2548,12 @@ const projectCaseCats = [["sns", "SNS 운영"], ["print", "상세페이지·인�
 const projectCasesI18n = {"en": {"seogwipo-black-pork-sns": ["Nammaene", "Black Pork Restaurant Social Media Management", "Black pork restaurant in Seogwipo · 2 locations · monthly"], "seogwipo-restaurant-china-tourist-content": ["Nammaene", "Platform-by-Platform Content Set for Overseas Visitors", "Black pork restaurant in Seogwipo · for visitors from China and Taiwan"], "jeju-glamping-chinese-restaurant-sns": ["Jayeonin Glamping · Chinese restaurant", "Glamping Site and Chinese Restaurant, Managed Together", "Glamping site + Chinese restaurant in Jeju City · monthly"], "jeju-house-presale-marketing": ["Livingshow", "Sales Marketing for a Detached House Development", "Detached house development in Jeju · sales and interior company · monthly"], "seogwipo-italian-restaurant-marketing": ["Perlo", "Italian Restaurant Marketing Audit · Planning", "Restaurant in Andeok, Seogwipo · audit report · content plan"], "jeju-citrus-brand-store-instagram": ["Zeus · Daldarin", "Citrus Brand Store · Detail Page · Instagram", "Citrus brand of a Jeju agricultural company · 18-panel detail page · Instagram"], "jeju-farm-food-detail-page": ["", "Produce · Food Product Detail Pages", "5 Smart Store products · restaurant brand identity"], "order-service-launch-detail-page": ["Sanjiro", "Launch Content for an Order Sorting Service", "Automatic parcel order sorting service · crowdfunding · B2B"], "jeju-agri-brand-leaflet": ["Zeus", "Agricultural Brand Certification · Leaflet Design", "Agricultural company in Jeju · 2 print pieces · about 1 week"], "jeju-youtube-channel-management": ["Gaebyeok Seonwon", "YouTube Channel Management", "Seon center channel in Jeju · Shorts · long-form · card news · monthly"], "vancouver-realtor-reels": ["", "Reels · Carousels for an Overseas Realtor", "Korean realtor in Vancouver, Canada · remote · monthly"], "jeju-smartstore-1on1-class": ["", "One-on-One Smart Store Practical Class", "Staff member at a mandarin distribution company · 6 on-site sessions"], "jeju-3d-photo-practical-class": ["", "One-on-One · Small-Group Practical Classes", "3D modeling (Blender) · media art photography"]}, "hans": {"seogwipo-black-pork-sns": ["Nammaene", "黑猪肉餐厅社交媒体综合运营", "西归浦黑猪肉专门店 · 2 家分店 · 按月运营"], "seogwipo-restaurant-china-tourist-content": ["Nammaene", "面向海外游客的分平台内容套装", "西归浦黑猪肉专门店 · 面向中国大陆与台湾游客"], "jeju-glamping-chinese-restaurant-sns": ["Jayeonin 露营 · 中餐厅", "豪华露营地 · 中餐厅两家店整合运营", "济州市豪华露营地 + 中餐厅 · 按月运营"], "jeju-house-presale-marketing": ["Livingshow", "独栋住宅社区销售营销", "济州独栋住宅社区 · 销售与室内设计公司 · 按月运营"], "seogwipo-italian-restaurant-marketing": ["Perlo", "意大利餐厅营销诊断 · 策划", "西归浦安德餐厅 · 诊断报告 · 策划案"], "jeju-citrus-brand-store-instagram": ["Zeus · Daldarin", "柑橘品牌商城 · 详情页 · Instagram", "济州农业公司柑橘品牌 · 详情页 18 张 · Instagram"], "jeju-farm-food-detail-page": ["", "农产品 · 食品详情页", "Smart Store 商品 5 种 · 餐厅品牌识别"], "order-service-launch-detail-page": ["Sanjiro", "订单整理服务上线内容", "快递订单自动整理服务 · 众筹 · B2B"], "jeju-agri-brand-leaflet": ["Zeus", "农业品牌认证 · 折页设计", "济州农业公司 · 印刷品 2 种 · 约 1 周"], "jeju-youtube-channel-management": ["Gaebyeok Seonwon", "YouTube 频道运营", "济州禅院频道 · Shorts · 长视频 · 图文卡片 · 按月运营"], "vancouver-realtor-reels": ["", "海外房产经纪人 Reels · 轮播图", "加拿大温哥华韩裔房产经纪人 · 远程按月运营"], "jeju-smartstore-1on1-class": ["", "Smart Store 一对一实战课程", "柑橘流通公司负责人 · 上门 6 次"], "jeju-3d-photo-practical-class": ["", "一对一 · 小班实务课程", "3D 建模（Blender）· 媒体艺术摄影"]}, "hant": {"seogwipo-black-pork-sns": ["Nammaene", "黑豬肉餐廳社群媒體綜合營運", "西歸浦黑豬肉專門店 · 2 家分店 · 按月營運"], "seogwipo-restaurant-china-tourist-content": ["Nammaene", "面向海外遊客的分平台內容套裝", "西歸浦黑豬肉專門店 · 面向中國與台灣遊客"], "jeju-glamping-chinese-restaurant-sns": ["Jayeonin 露營 · 中餐廳", "豪華露營地 · 中餐廳兩家店整合營運", "濟州市豪華露營地 + 中餐廳 · 按月營運"], "jeju-house-presale-marketing": ["Livingshow", "獨棟住宅社區銷售行銷", "濟州獨棟住宅社區 · 銷售與室內設計公司 · 按月營運"], "seogwipo-italian-restaurant-marketing": ["Perlo", "義大利餐廳行銷診斷 · 企劃", "西歸浦安德餐廳 · 診斷報告 · 企劃案"], "jeju-citrus-brand-store-instagram": ["Zeus · Daldarin", "柑橘品牌商城 · 詳情頁 · Instagram", "濟州農業公司柑橘品牌 · 詳情頁 18 張 · Instagram"], "jeju-farm-food-detail-page": ["", "農產品 · 食品詳情頁", "Smart Store 商品 5 種 · 餐廳品牌識別"], "order-service-launch-detail-page": ["Sanjiro", "訂單整理服務上線內容", "快遞訂單自動整理服務 · 群眾募資 · B2B"], "jeju-agri-brand-leaflet": ["Zeus", "農業品牌認證 · 摺頁設計", "濟州農業公司 · 印刷品 2 種 · 約 1 週"], "jeju-youtube-channel-management": ["Gaebyeok Seonwon", "YouTube 頻道營運", "濟州禪院頻道 · Shorts · 長影片 · 圖文卡片 · 按月營運"], "vancouver-realtor-reels": ["", "海外房產經紀人 Reels · 輪播圖", "加拿大溫哥華韓裔房產經紀人 · 遠端按月營運"], "jeju-smartstore-1on1-class": ["", "Smart Store 一對一實戰課程", "柑橘流通公司負責人 · 上門 6 次"], "jeju-3d-photo-practical-class": ["", "一對一 · 小班實務課程", "3D 建模（Blender）· 媒體藝術攝影"]}};
 const i18nLangPrefix = { ko: "", en: "en", hans: "zh", hant: "zh-hant" };
 
-function projectCaseCard([slug, , client, title, sub], lang = "ko") {
+// newTab: 랜딩(/farm/)에서 사례를 열어도 신청 폼이 있는 원래 탭이 남도록 새 탭으로
+function projectCaseCard([slug, , client, title, sub], lang = "ko", newTab = false) {
   const tr = (projectCasesI18n[lang] || {})[slug];
   if (tr) [client, title, sub] = tr;
   const pre = i18nLangPrefix[lang] ? "/" + i18nLangPrefix[lang] : "";
-  return `<a class="ko-case-card" href="${pre}/cases/${slug}/">
+  return `<a class="ko-case-card" href="${pre}/cases/${slug}/"${newTab ? ' target="_blank" rel="noopener"' : ""}>
             <img src="/assets/cases/${slug}/01.jpg" width="1200" height="900" alt="${title}${lang === "ko" ? " 사례 대표 이미지" : ""}" loading="lazy" decoding="async" />
             <span class="ko-case-meta">${client ? `<small>${client}</small>` : ""}<strong>${title}</strong><em>${sub}</em></span>
           </a>`;
@@ -3103,8 +3111,8 @@ async function submitInquiry({ subject, body, name, replyto }) {
   }
 }
 
-// 전송 성공 시 폼을 감사 메시지로 대체(SPA 재렌더 전까지 유지)
-function showInquirySuccess(form) {
+// 전송 성공 시 폼을 감사 메시지로 대체(SPA 재렌더 전까지 유지) — html: 페이지 전용 문구(없으면 공용)
+function showInquirySuccess(form, html) {
   // 전환 계측 가시화 — 문의 성공 시 가상 페이지뷰(/…/sent/) 1회를 발생시켜, 커스텀 이벤트가 안 보이는
   // 무료 Vercel(Hobby)에서도 '전환 수'를 페이지뷰로 카운트. URL은 즉시 원복 → 새로고침·공유 시 404 방지.
   // (Clarity는 *_sent 커스텀 이벤트로 별도 집계 중 → 이중 보장.) 실패는 조용히 무시.
@@ -3117,7 +3125,7 @@ function showInquirySuccess(form) {
   const box = document.createElement("div");
   box.className = "consult-sent";
   box.setAttribute("role", "status");
-  box.innerHTML =
+  box.innerHTML = html ||
     "<strong>접수됐습니다 ✓</strong><br>확인 후 회신드릴게요. 평균 1시간 내 응답 · 마음에 들 때만 진행합니다.";
   form.replaceWith(box);
 }
@@ -3191,10 +3199,13 @@ const quoteQuestions = [
   ["qn_message", "문의 내용", "textarea", "예: 제품 사진으로 릴스 4편 제작 가능할까요?", true]
 ];
 
-// 페이지별 라벨·예시 덮어쓰기 {name: [라벨, 예시]} — 화면과 메일 본문이 같은 라벨을 쓰도록 한 곳에서 합침
+// 페이지별 라벨·예시(·형식) 덮어쓰기 {name: [라벨, 예시, 형식?]} — 화면과 메일 본문이 같은 라벨을 쓰도록 한 곳에서 합침
 function quoteQuestionsFor(over) {
   if (!over) return quoteQuestions;
-  return quoteQuestions.map((q) => (over[q[0]] ? [q[0], over[q[0]][0], q[2], over[q[0]][1], q[4]] : q));
+  return quoteQuestions.map((q) => {
+    const o = over[q[0]];
+    return o ? [q[0], o[0], o[2] || q[2], o[1], q[4]] : q;
+  });
 }
 
 function quoteForm(opts = {}) {
@@ -3207,10 +3218,10 @@ function quoteForm(opts = {}) {
     return `<div class="consult-field"><label for="${name}">${label}${star}</label>${control}</div>`;
   }).join("");
   return `
-    <form class="consult-form quote-form" id="quote-form" aria-label="제작 견적 요청">
+    <form class="consult-form quote-form" id="quote-form"${opts.post ? ' method="post"' : ""} aria-label="${opts.label || "제작 견적 요청"}">
       ${fields}
       <button type="submit" class="btn primary">${opts.submit || "견적 요청 보내기"}</button>
-      <button type="button" class="btn secondary quote-copy">메일이 안 열리면 내용 복사하기</button>
+      <button type="button" class="btn secondary quote-copy">${opts.copy || "메일이 안 열리면 내용 복사하기"}</button>
       <p class="consult-hint">${opts.hint || "제출하면 바로 접수됩니다. 보유 자료(사진·영상)는 링크로 함께 남겨주세요. 확인 후 맞춤 견적서로 회신드립니다. (전송이 안 되면 ‘내용 복사하기’로 보내주세요.)"}</p>
     </form>
   `;
@@ -3237,12 +3248,15 @@ function setupQuoteForm() {
   const subject = land.formSubject || "[Video Roastery] 제작 견적 요청";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    // 공백만 넣은 필수 칸은 브라우저 검사를 통과하므로 여기서 비우고 다시 검사(빈 접수 방지)
+    const blank = Array.from(form.querySelectorAll("[required]")).filter((f) => !f.value.trim());
+    if (blank.length) { blank.forEach((f) => { f.value = ""; }); form.reportValidity(); return; }
     trackEvent("inquiry_quote", { from: location.pathname });
     const submitBtn = form.querySelector('button[type="submit"]');
     if (INQUIRY_FORM_KEY && submitBtn) { submitBtn.dataset.label = submitBtn.textContent; submitBtn.disabled = true; submitBtn.textContent = "보내는 중…"; }
     const c = extractContact(form);
     const sent = await submitInquiry({ subject, body: buildBody(), name: c.name, replyto: c.replyto });
-    if (sent) { trackEvent("inquiry_quote_sent", { from: location.pathname }); showInquirySuccess(form); return; }
+    if (sent) { trackEvent("inquiry_quote_sent", { from: location.pathname }); showInquirySuccess(form, land.formSent); return; }
     if (submitBtn && submitBtn.dataset.label) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label; }
     window.location.href = `mailto:${consultEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody())}`;
   });
@@ -3250,11 +3264,12 @@ function setupQuoteForm() {
   if (copyBtn) {
     copyBtn.addEventListener("click", () => {
       const text = `받는 사람: ${consultEmail}\n제목: ${subject}\n\n${buildBody()}`;
-      const done = () => { copyBtn.textContent = "복사됨 ✓ — 메일에 붙여넣어 보내주세요"; };
+      const promptLabel = land.formPrompt || "아래 내용을 복사해 보내주세요:";
+      const done = () => { copyBtn.textContent = land.formCopied || "복사됨 ✓ — 메일에 붙여넣어 보내주세요"; };
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(() => { window.prompt("아래 내용을 복사해 보내주세요:", text); });
+        navigator.clipboard.writeText(text).then(done).catch(() => { window.prompt(promptLabel, text); });
       } else {
-        window.prompt("아래 내용을 복사해 보내주세요:", text);
+        window.prompt(promptLabel, text);
       }
     });
   }
