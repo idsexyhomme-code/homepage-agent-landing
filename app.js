@@ -116,6 +116,7 @@ function setupConversionTracking() {
     if (href.startsWith("mailto:")) trackEvent("inquiry_mailto", { from });
     else if (/\/free(\/|\?|$)/.test(href)) trackEvent("cta_free", { from });
     else if (/\/estimate(\/|\?|$)/.test(href)) trackEvent("cta_estimate", { from });
+    else if (/\/farm(\/|\?|$)/.test(href)) trackEvent("cta_farm", { from });
   }, true);
 }
 
@@ -1746,6 +1747,7 @@ function freePage() {
     ["jeju-cafe-reels", "카페", "저장·공유되는 감성 릴스"],
     ["jeju-pension-video", "펜션·숙소", "예약을 부르는 드론컷"],
     ["jeju-farm-video", "농장·귤밭·체험", "신뢰를 주는 소개 영상"],
+    ["farm", "농장 상세페이지·스마트스토어", "지금 쓰는 스토어 무료 진단"],
     ["jeju-clinic-video", "병원·의원", "환자가 믿고 찾는 소개"],
     ["jeju-beauty-video", "미용실·네일·뷰티", "비포애프터 감성 릴스"],
     ["jeju-fitness-video", "헬스장·필라테스", "등록을 부르는 공간 영상"],
@@ -1784,7 +1786,7 @@ function freePage() {
         </section>
 
         <section class="en-services">
-          <div class="en-sec-head"><span>업종·서비스별 맞춤 제안</span><span>(14)</span></div>
+          <div class="en-sec-head"><span>업종·서비스별 맞춤 제안</span><span>${secCount(industryLinks)}</span></div>
           <div class="en-svc-list">${industryLinks}</div>
         </section>
 
@@ -2089,11 +2091,74 @@ const adLandingPages = {
       ["비용은 어떻게 되나요?", "고정가 대신 편수·구성에 맞춰 견적을 드립니다. 테스트 1건부터 월간 소재팩·광고 확장팩까지, 무료 샘플 컷을 보신 뒤 필요한 만큼만 정하시면 됩니다."],
       ["제주가 아니어도 되나요?", "네. 사진만 주고받으면 되기 때문에 전국 어디든 온라인으로 진행됩니다."]
     ]
+  },
+  // 농장 사장님 랜딩 — 산지로(카톡 주문 정리) 사장님·1분제주 유입 착지(utm_campaign=farm_store).
+  // 오퍼 = 상세페이지·스마트스토어 무료 진단: 결과물을 만들지 않는 점검이라 건마다 붙는 외부 비용이 없고, 정리본이 그대로 견적 근거가 됨.
+  // 이 페이지 규칙: 금액·'AI'·숫자 띠(공공 연상)·샘플 컷 오퍼·영상 포폴 월 재사용 금지 → 전용 레이아웃(farmLandingPage).
+  farm: {
+    layout: "farm",
+    kicker: "농장 · 농산물 온라인 판매",
+    h1: "농장 상세페이지 · 스마트스토어 · 인스타그램",
+    lead: "감귤 · 만감류 · 채소 · 가공품 · 무료 진단 먼저",
+    title: "비디오 로스터리 | 농산물 상세페이지 제작 · 스마트스토어 · 인스타그램",
+    desc: "감귤 · 만감류 · 채소 · 가공품 농장의 스마트스토어 상세페이지, 쇼핑몰 화면, 인스타그램 계정 제작. 지금 쓰는 상세페이지 · 스토어 무료 진단 먼저. 달다린 감귤 상세페이지 18장 등 실제 제작 사례.",
+    cta: "무료 진단 신청",
+    prefillService: "농장 상세페이지·스마트스토어 무료 진단",
+    offerName: "상세페이지 · 스마트스토어 무료 진단",
+    offerGets: [
+      "첫 화면 · 사진 · 당도와 산지 근거 · 옵션 · 배송 안내 점검",
+      "고칠 점 정리본 · 우선순위 순 · 바로 고칠 것과 새로 만들 것 구분",
+      "같은 품목 다른 스토어 첫 화면 비교",
+      "스토어가 없는 농장은 개설 순서 · 첫 상품 사진 목록",
+      "카톡 또는 메일 회신"
+    ],
+    // [slug, 분류, 업체, 제목, 카드 한 줄] — projectCaseCard 그대로(/cases/<slug>/ 연결, assets/cases/<slug>/01.jpg)
+    cases: [
+      ["jeju-citrus-brand-store-instagram", "print", "제우스 · 달다린", "감귤 브랜드 쇼핑몰 · 상세페이지 · 인스타그램", "상세페이지 18장 · 쇼핑몰 PC · 모바일 화면 · 인스타 하이라이트 7종"],
+      ["jeju-farm-food-detail-page", "print", "", "농산물 · 식품 상세페이지", "감귤 · 레드향 · 콜라비 · 단호박 · 고춧가루 5종 · 옵션 비교표"],
+      ["jeju-smartstore-1on1-class", "class", "", "스마트스토어 1:1 실전 수업", "감귤 유통 법인 · 방문 6회 · 상품 등록부터 배송 설정까지"],
+      ["jeju-agri-brand-leaflet", "print", "제우스", "농업 브랜드 인증 · 리플렛 디자인", "타이벡 재배인증 3단 리플렛 · 과수원 관리 리플렛 4색 시안"],
+      ["order-service-launch-detail-page", "print", "산지로", "주문 정리 서비스 런칭 콘텐츠", "펀딩 상세페이지 15개 섹션 · 실사용 녹화 비교 · 택배 대리점 제안서 11쪽"]
+    ],
+    deliverables: [
+      ["스마트스토어 상세페이지", "산지 · 수확 · 포장 사진 · 당도와 원산지 근거 · 옵션 비교 · 배송 · 보관 안내 · 수정 가능한 원본 파일"],
+      ["스마트스토어 정리 · 오픈", "스토어 정보 · 상품 등록 · 옵션 · 검색어 · 배송 설정 · 사장님이 직접 고치는 법 · 제주 농장 방문 수업"],
+      ["농장 쇼핑몰 화면", "농장 이름 · 대표 문구 · 제철 달력 · 무게별 선택 · PC · 모바일"],
+      ["인스타그램 계정", "프로필 문구 · 하이라이트 · 첫 피드 · 릴스 · 스토어 연결"],
+      ["농장 브랜드 · 인쇄물", "로고 · 색 · 대표 문구 · 리플렛 · 상세페이지부터 인스타까지 같은 기준"]
+    ],
+    steps: [
+      ["링크 보내기", "지금 쓰는 스마트스토어 · 상세페이지 링크 하나 · 스토어가 없으면 품목과 사진 몇 장"],
+      ["무료 진단 회신", "첫 화면 · 사진 · 옵션 · 배송 안내 점검 · 고칠 점 우선순위 정리본 · 카톡 또는 메일"],
+      ["필요한 항목만 제작", "상세페이지 · 스토어 정리 · 쇼핑몰 화면 · 인스타 중 고른 것만 · 수정 가능한 원본 파일 납품"]
+    ],
+    faq: [
+      ["무료 진단 뒤에 꼭 맡겨야 하나요?", "아닙니다. 정리본은 그대로 가져가셔서 직접 고치셔도 됩니다. 맡기실 때는 진단에서 고른 항목만 견적을 드립니다."],
+      ["스마트스토어가 아직 없어도 되나요?", "네. 품목과 판매 계획을 알려 주시면 스토어 개설 순서와 첫 상품에 필요한 사진 · 문구 목록부터 보내 드립니다."],
+      ["사진을 잘 못 찍는데 괜찮을까요?", "제주 농장은 직접 찾아가 밭 · 수확 · 선별 · 포장 사진을 찍습니다. 제주 밖이라면 휴대폰으로 찍으실 컷 목록과 찍는 법을 먼저 보내 드립니다."],
+      ["비용은 어떻게 정해지나요?", "정해진 가격표 대신, 진단에서 고른 항목과 품목 수에 맞춰 견적을 드립니다. 상세페이지 1종부터 스토어 · 인스타까지 필요한 만큼만 정하시면 됩니다."],
+      ["산지로와는 어떤 사이인가요?", "같은 팀이 함께 운영합니다. 산지로는 카톡 주문을 송장 엑셀로 바꿔 드리고, 비디오 로스터리는 상세페이지 · 스토어 · 인스타 제작을 맡습니다. 산지로를 쓰지 않으셔도 신청하실 수 있습니다."]
+    ],
+    // 견적 폼 덮어쓰기 — 공용 문구의 영상 전제·예산 예시(금액) 제거. {name: [라벨, 예시]} · 메일 본문 라벨도 같은 값
+    formFields: {
+      qn_name: ["이름 / 농장명", "김민지 / 제주 ○○농장"],
+      qn_service: ["필요한 항목", "상세페이지 / 스마트스토어 / 쇼핑몰 화면 / 인스타그램"],
+      qn_goal: ["진단받을 스토어 · 상품", "예: 레드향 3kg · 5kg 상품 / 스토어 없음 · 감귤 판매 예정"],
+      qn_reference: ["지금 쓰는 스토어 · 상세페이지 링크", "예: 스마트스토어 상품 주소"],
+      qn_assets: ["보유 자료", "상품 사진 있음 / 밭 · 수확 사진 있음 / 자료 없음"],
+      qn_plan: ["희망 일정", "예: 12월 출하 전 / 미정"],
+      qn_message: ["문의 내용", "예: 상세페이지 첫 화면 · 옵션 구성 점검"]
+    },
+    formSubject: "[Video Roastery] 농장 상세페이지·스마트스토어 무료 진단 신청",
+    formIntro: "안녕하세요. 농장 상세페이지·스마트스토어 무료 진단 신청드립니다.",
+    formSubmit: "무료 진단 신청",
+    formHint: "제출 즉시 접수 · 상품 사진은 링크로 · 전송 오류 시 ‘내용 복사하기’"
   }
 };
 
 function adLandingPage(key) {
   const d = adLandingPages[key];
+  if (d.layout === "farm") return farmLandingPage(d);
   const list = (rows) => rows.map(([t, dd], i) => `<div class="en-svc en-svc--static"><span class="en-svc-n">${String(i + 1).padStart(2, "0")}</span><span class="en-svc-b"><span class="en-svc-t">${t}</span><span class="en-svc-d">${dd}</span></span></div>`).join("");
   const formats = list(d.formats);
   const steps = list(d.steps);
@@ -2168,6 +2233,81 @@ function adLandingPage(key) {
             <p class="cta-note">사진과 쓰실 곳만 알려주세요. 확인 후 무료 샘플 컷 3장과 함께 제작 범위·견적을 회신드립니다.</p>
             <p class="contact-trust">평균 1시간 내 응답 · 촬영·방문 없이 · 마음에 들 때만 진행</p>
             ${quoteForm()}
+          </div>
+        </section>
+      </main>
+      <footer class="en-footer">
+        <span>VIDEO ROASTERY® — 제주, 대한민국 · 전국 온라인</span>
+        <a href="${routeHref("privacy")}">개인정보처리방침</a>
+      </footer>
+    </div>
+  `;
+}
+
+// 농장 랜딩(/farm/) — 오퍼 → 실제 사례 → 제작 항목 → 진행 순서 → FAQ → 같은 페이지 신청 폼(이동 0회).
+function farmLandingPage(d) {
+  const list = (rows) => rows.map(([t, dd], i) => `<div class="en-svc en-svc--static"><span class="en-svc-n">${String(i + 1).padStart(2, "0")}</span><span class="en-svc-b"><span class="en-svc-t">${t}</span>${dd ? `<span class="en-svc-d">${dd}</span>` : ""}</span></div>`).join("");
+  const gets = list(d.offerGets.map((t) => [t, ""]));
+  const deliverables = list(d.deliverables);
+  const steps = list(d.steps);
+  const faq = d.faq.map(([q, a]) => `<details class="en-faq-item"><summary><span>${q}</span><span class="en-faq-mk" aria-hidden="true">+</span></summary><p>${a}</p></details>`).join("");
+  return `
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <div class="en-page basic-ko">
+      <header class="en-bar en-bar--ink">
+        <a class="en-wm" href="${routeHref()}">VIDEO ROASTERY<sup>®</sup></a>
+        <nav class="en-nav" aria-label="메뉴"><a href="#work">제작 사례</a><a href="#how">진행 순서</a><a href="#contact">무료 진단</a></nav>
+      </header>
+      <main id="main">
+        <section class="en-detail-hero">
+          <p class="en-eyebrow">${d.kicker}</p>
+          <h1 class="en-detail-h1">${d.h1}</h1>
+          <p class="en-detail-lead">${d.lead}</p>
+          <div class="en-detail-actions">
+            <a class="en-cta-btn" href="#contact">${d.cta} ↗</a>
+            <a class="en-detail-link" href="#work">제작 사례</a>
+          </div>
+        </section>
+
+        <section class="en-services" id="offer">
+          <div class="en-sec-head"><span>무료 진단으로 받는 것</span><span>${secCount(gets)}</span></div>
+          <div class="en-svc-list">${gets}</div>
+        </section>
+
+        <section class="en-services" id="work">
+          <div class="en-sec-head"><span>농장 · 식품 제작 사례</span><span>(${String(d.cases.length).padStart(2, "0")})</span></div>
+          <div class="ko-case-rail">
+          ${d.cases.map((c) => projectCaseCard(c)).join("")}
+          </div>
+        </section>
+
+        <section class="en-services">
+          <div class="en-sec-head"><span>제작 항목</span><span>${secCount(deliverables)}</span></div>
+          <div class="en-svc-list">${deliverables}</div>
+        </section>
+
+        <section class="en-services" id="how">
+          <div class="en-sec-head"><span>진행 순서</span><span>${secCount(steps)}</span></div>
+          <div class="en-svc-list">${steps}</div>
+        </section>
+
+        <a class="en-offer" href="#contact">
+          <span class="en-offer-k">무료 진단</span>
+          <span class="en-offer-t">${d.offerName}</span>
+          <span class="en-offer-x" aria-hidden="true">${d.cta} ↗</span>
+        </a>
+
+        <section class="en-services" id="faq">
+          <div class="en-sec-head"><span>자주 묻는 질문</span><span>FAQ</span></div>
+          <div class="en-faq">${faq}</div>
+        </section>
+
+        <section class="section tight en-form-sec" id="contact">
+          <div class="cta-band has-form">
+            <h2>${d.cta}</h2>
+            <p class="cta-note">스마트스토어 · 상세페이지 링크 하나 · 스토어가 없으면 품목과 사진 몇 장</p>
+            <p class="contact-trust">고칠 점 우선순위 정리본 · 카톡 또는 메일 회신 · 산지로 미사용 농장도 신청 가능</p>
+            ${quoteForm({ fields: d.formFields, submit: d.formSubmit, hint: d.formHint })}
           </div>
         </section>
       </main>
@@ -3051,8 +3191,14 @@ const quoteQuestions = [
   ["qn_message", "문의 내용", "textarea", "예: 제품 사진으로 릴스 4편 제작 가능할까요?", true]
 ];
 
-function quoteForm() {
-  const fields = quoteQuestions.map(([name, label, type, placeholder, required]) => {
+// 페이지별 라벨·예시 덮어쓰기 {name: [라벨, 예시]} — 화면과 메일 본문이 같은 라벨을 쓰도록 한 곳에서 합침
+function quoteQuestionsFor(over) {
+  if (!over) return quoteQuestions;
+  return quoteQuestions.map((q) => (over[q[0]] ? [q[0], over[q[0]][0], q[2], over[q[0]][1], q[4]] : q));
+}
+
+function quoteForm(opts = {}) {
+  const fields = quoteQuestionsFor(opts.fields).map(([name, label, type, placeholder, required]) => {
     const req = required ? " required" : "";
     const star = required ? ` <span class="req" aria-hidden="true">*</span>` : "";
     const control = type === "textarea"
@@ -3063,9 +3209,9 @@ function quoteForm() {
   return `
     <form class="consult-form quote-form" id="quote-form" aria-label="제작 견적 요청">
       ${fields}
-      <button type="submit" class="btn primary">견적 요청 보내기</button>
+      <button type="submit" class="btn primary">${opts.submit || "견적 요청 보내기"}</button>
       <button type="button" class="btn secondary quote-copy">메일이 안 열리면 내용 복사하기</button>
-      <p class="consult-hint">제출하면 바로 접수됩니다. 보유 자료(사진·영상)는 링크로 함께 남겨주세요. 확인 후 맞춤 견적서로 회신드립니다. (전송이 안 되면 ‘내용 복사하기’로 보내주세요.)</p>
+      <p class="consult-hint">${opts.hint || "제출하면 바로 접수됩니다. 보유 자료(사진·영상)는 링크로 함께 남겨주세요. 확인 후 맞춤 견적서로 회신드립니다. (전송이 안 되면 ‘내용 복사하기’로 보내주세요.)"}</p>
     </form>
   `;
 }
@@ -3073,9 +3219,11 @@ function quoteForm() {
 function setupQuoteForm() {
   const form = document.querySelector("#quote-form");
   if (!form) return;
+  const land = adLandingPages[currentSlug()] || {}; // 광고·농장 랜딩의 폼 문구 덮어쓰기(없으면 공용 그대로)
+  const questions = quoteQuestionsFor(land.formFields);
   const buildBody = () => {
-    const lines = ["안녕하세요. 제작 견적 요청드립니다.", ""];
-    quoteQuestions.forEach(([name, label]) => {
+    const lines = [land.formIntro || "안녕하세요. 제작 견적 요청드립니다.", ""];
+    questions.forEach(([name, label]) => {
       const field = form.elements[name];
       const value = ((field && field.value) || "").trim();
       lines.push(label, `→ ${value || "(미작성)"}`, "");
@@ -3086,7 +3234,7 @@ function setupQuoteForm() {
     if (tracking) lines.push(`유입: ${tracking}`);
     return lines.join("\n");
   };
-  const subject = "[Video Roastery] 제작 견적 요청";
+  const subject = land.formSubject || "[Video Roastery] 제작 견적 요청";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     trackEvent("inquiry_quote", { from: location.pathname });
