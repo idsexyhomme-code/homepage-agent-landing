@@ -558,7 +558,8 @@ function langSwitch(cur, sub = "") {
 const koDoors = [
   ["management", "월 관리", "제주 가게 사장님", "한 달에 한 번 찾아가 찍고, 그 촬영본으로 릴스·카드뉴스·소식을 한 달 동안 올립니다.", "portfolio_covers/content_05.jpg"],
   ["video", "영상 제작", "기업·기관 담당자", "홍보영상·행사 영상, 사진으로 만드는 AI 영상, 드론 촬영.", "portfolio_covers/perlo_land.jpg"],
-  ["homepage", "홈페이지·앱", "예약·문의가 필요한 곳", "예약과 문의가 들어오는 홈페이지, 주문과 업무를 줄여 주는 앱.", "portfolio_covers/site_livingshow.jpg"]
+  ["homepage", "홈페이지·앱", "예약·문의가 필요한 곳", "예약과 문의가 들어오는 홈페이지, 주문과 업무를 줄여 주는 앱.", "portfolio_covers/site_livingshow.jpg"],
+  ["farm", "농장 · 스마트스토어", "농장 사장님", "상세페이지 · 스마트스토어 · 인스타그램 · 무료 진단", "portfolio_covers/site_jeuscorp.jpg"]
 ];
 const jejuIndustryLinks = [
   ["jeju-food-video", "음식점"], ["jeju-restaurant-menu-video", "메뉴 영상"], ["jeju-cafe-reels", "카페"], ["jeju-pension-video", "펜션·숙소"],
@@ -2353,7 +2354,7 @@ function mainPage() {
         </section>
 
         <section class="en-jeju" id="services">
-          <div class="en-sec-head"><span>서비스</span><span>(03)</span></div>
+          <div class="en-sec-head"><span>서비스</span><span>(04)</span></div>
           <div class="en-jeju-grid">${koDoorCards()}</div>
         </section>
 
