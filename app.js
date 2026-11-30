@@ -562,7 +562,7 @@ const koDoors = [
 ];
 const jejuIndustryLinks = [
   ["jeju-food-video", "음식점"], ["jeju-restaurant-menu-video", "메뉴 영상"], ["jeju-cafe-reels", "카페"], ["jeju-pension-video", "펜션·숙소"],
-  ["jeju-hotel-promo", "호텔·리조트"], ["jeju-camping-video", "캠핑·글램핑"], ["jeju-activity-video", "체험·투어"], ["jeju-farm-video", "농장"],
+  ["jeju-hotel-promo", "호텔·리조트"], ["jeju-camping-video", "캠핑·글램핑"], ["jeju-activity-video", "체험·투어"], ["farm", "농장"],
   ["jeju-clinic-video", "병원·한의원"], ["jeju-beauty-video", "뷰티샵"], ["jeju-fitness-video", "헬스·필라테스"], ["jeju-academy-video", "학원"],
   ["jeju-real-estate-video", "부동산·토지"], ["jeju-homepage", "홈페이지"]
 ];
