@@ -2928,7 +2928,7 @@ h1, h2, h3, .h2-en { text-wrap: balance; }
 .en-cta-h{ margin:14px 0 0; font-size:clamp(2rem,6.2vw,4.2rem); font-weight:700; line-height:1.0; letter-spacing:-.035em; }
 .en-cta-btn{ display:inline-block; margin-top:26px; padding:15px 30px; border-radius:999px; background:var(--en-ink); color:var(--en-paper); font-weight:700; font-size:1rem; text-decoration:none; transition:transform .15s; }
 .en-cta-btn:hover{ transform:translateY(-2px); }
-.en-footer{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:22px clamp(18px,4vw,40px) 40px; border-top:1px solid var(--en-line); font-size:.78rem; font-weight:600; color:var(--en-sub); }
+.en-footer{ display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:22px clamp(18px,4vw,40px) 40px; border-top:1px solid var(--en-line); font-size:.78rem; font-weight:600; color:var(--en-sub); background:transparent; }
 .en-footer a{ color:var(--en-ink); text-decoration:none; }
 /* ===== BASIC 한글(.basic-ko) — /en/ 시스템(.en-*) 그대로 쓰되 폰트만 Pretendard(한글 네오그로테스크) ===== */
 .en-page.basic-ko{ font-family:"Pretendard Variable","Pretendard","Helvetica Neue",Helvetica,Arial,"Apple SD Gothic Neo",sans-serif; letter-spacing:-0.015em; }
