@@ -42,6 +42,12 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://videoroastery.com/farm/</loc>
+    <lastmod>2026-11-22</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://videoroastery.com/jeju-food-video/</loc>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

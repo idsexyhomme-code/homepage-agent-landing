@@ -3412,3 +3412,17 @@ p { text-wrap: pretty; }
   .ko-cases-more{ max-width:420px; margin-left:auto; margin-right:auto; }
 }
 @media (prefers-reduced-motion:reduce){ .ko-cases-more{ transition:none; } }
+
+/* 농장 랜딩(/farm/) 전용 — .farm-page 안에서만 적용, 다른 페이지 영향 없음 */
+/* 푸터: 공용 footer{background:var(--ink)} 위에 짙은 글자(.en-footer a)가 얹혀 안 보이던 문제 → 종이 배경 */
+.farm-page .en-footer{ background:transparent; }
+/* 사례 3장 — 폰 줄: 첫 카드가 구역 제목과 같은 여백에 멈춤 / 760px 이상: 3열 한 줄(빈 칸 없음) */
+.ko-case-rail.farm-case-rail{ scroll-padding-inline:clamp(18px,4vw,40px); }
+@media (min-width:760px){ .ko-case-rail.farm-case-rail{ grid-template-columns:repeat(3,1fr); } }
+/* 폼 글자 16px — 16px 미만 칸은 iOS·카톡 인앱 브라우저에서 누르는 순간 화면이 확대됨 */
+.farm-page .consult-field input, .farm-page .consult-field textarea{ font-size:16px; }
+/* 폰 머리 메뉴: 글자 키우고 누르는 영역만 위아래로 넓힘(배치 변화 없음) */
+@media(max-width:560px){
+  .farm-page .en-nav a{ position:relative; font-size:.76rem; }
+  .farm-page .en-nav a::after{ content:""; position:absolute; top:-9px; bottom:-12px; left:-4px; right:-4px; }
+}
