@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>비디오 로스터리 | 제주 중국어 영상 · 샤오홍슈 · 더우인</title>
+    <meta name="description" content="제주 관광·축제·크루즈·매장을 중국어 숏폼으로. 샤오홍슈·더우인 세로 영상, 간체·번체판, 드론 촬영까지 제주에서 직접 촬영하고 편집합니다." />
+    <link rel="canonical" href="https://videoroastery.com/cn/" />
+    <meta property="og:site_name" content="Video Roastery" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="비디오 로스터리 | 제주 중국어 영상" />
+    <meta property="og:description" content="제주 관광·축제·크루즈·매장을 중국어 숏폼으로. 샤오홍슈·더우인 세로 영상, 간체·번체판, 드론 촬영." />
+    <meta property="og:url" content="https://videoroastery.com/cn/" />
+    <meta property="og:image" content="https://videoroastery.com/assets/og_main.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="비디오 로스터리 | 제주 중국어 영상" />
+    <meta name="twitter:description" content="제주 관광·축제·크루즈·매장을 중국어 숏폼으로. 샤오홍슈·더우인 세로 영상, 간체·번체판, 드론 촬영." />
+    <meta name="twitter:image" content="https://videoroastery.com/assets/og_main.jpg" />
+    <!-- 샘플·법인 정보 자리표시가 채워지기 전까지 검색 노출 막음. 채운 뒤 index, follow로 바꿀 것 -->
+    <meta name="robots" content="noindex, follow" />
+    <meta name="theme-color" content="#0f7f62" />
+    <link rel="icon" href="../assets/symbol.png" />
+    <link rel="apple-touch-icon" href="../assets/profile_symbol.png" />
+    <link rel="manifest" href="../manifest.webmanifest" />
+    <link rel="preload" href="../assets/fonts/PretendardVariable.subset.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../style.css" />
+    <style>
+      /* /cn/ 전용 — style.css의 .en-page 토큰(--en-ink, --en-paper, --en-sub, --en-line)만 사용 */
+      .cn-page { overflow-x: clip; }
+      .cn-zh { display: block; margin-top: 10px; font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; font-size: .9rem; line-height: 1.6; color: var(--en-sub); letter-spacing: 0; word-break: normal; }
+      .cn-lead-zh { margin-top: 12px; }
+      .cn-sec-zh { margin: 14px 0 0; max-width: 60ch; }
+      .cn-hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 4vw, 56px); align-items: end; }
+      .cn-reel { position: relative; aspect-ratio: 16 / 9; width: 100%; border-radius: 14px; overflow: hidden; background: var(--en-ink); color: var(--en-paper); display: grid; place-items: center; text-align: center; }
+      .cn-reel-mark { width: 74px; height: 74px; border-radius: 50%; border: 1px solid rgba(239, 238, 233, .7); display: grid; place-items: center; margin: 0 auto 12px; font-size: 1.1rem; }
+      .cn-reel-label { font-size: .72rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; color: rgba(239, 238, 233, .82); }
+      @media (max-width: 760px) { .cn-hero-grid { grid-template-columns: 1fr; } }
+
+      .cn-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 3vw, 40px); margin-top: 24px; }
+      .cn-stat { display: flex; flex-direction: column; gap: 10px; padding-top: 4px; min-width: 0; }
+      .cn-stat strong { font-size: clamp(2.4rem, 6vw, 4rem); font-weight: 700; line-height: 1; letter-spacing: -.035em; font-variant-numeric: tabular-nums; color: var(--en-ink); }
+      .cn-stat strong small { font-size: .42em; font-weight: 600; letter-spacing: -.01em; margin-left: 2px; }
+      .cn-stat-t { font-size: 1rem; font-weight: 600; line-height: 1.5; color: var(--en-ink); word-break: keep-all; }
+      .cn-src { font-size: .8rem; line-height: 1.55; color: var(--en-sub); word-break: keep-all; overflow-wrap: anywhere; }
+      .cn-src a { color: var(--en-sub); text-decoration: underline; text-underline-offset: 2px; }
+      @media (max-width: 760px) { .cn-stats { grid-template-columns: 1fr; gap: 28px; } .cn-stat { border-bottom: 1px solid var(--en-line); padding-bottom: 24px; } .cn-stat:last-child { border-bottom: 0; } }
+
+      .cn-sub { margin: 28px 0 0; font-size: .78rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--en-ink); }
+      .cn-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 2vw, 22px); margin-top: 14px; }
+      .cn-grid--two { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 760px; }
+      .cn-card { margin: 0; min-width: 0; }
+      .cn-card video, .cn-ph { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 12px; background: #0b0d0f; object-fit: cover; }
+      .cn-ph { display: grid; place-items: center; text-align: center; background: repeating-linear-gradient(135deg, #e6e4de 0 12px, #dedbd4 12px 24px); color: var(--en-sub); font-size: .8rem; font-weight: 700; letter-spacing: .08em; border: 1px dashed var(--en-line); }
+      .cn-card figcaption { margin-top: 10px; font-size: .88rem; line-height: 1.5; color: var(--en-ink); word-break: keep-all; }
+      .cn-card figcaption span { display: block; color: var(--en-sub); font-size: .8rem; }
+      .cn-card figcaption .cn-tag, .cn-tag { display: inline-block; margin-bottom: 4px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--en-line); font-size: .7rem; font-weight: 700; letter-spacing: .04em; color: var(--en-sub); }
+      @media (max-width: 760px) { .cn-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+      .cn-bid { margin-top: 22px; display: grid; gap: 14px; max-width: 760px; }
+      .cn-bid p { margin: 0; font-size: .98rem; line-height: 1.7; color: var(--en-ink); word-break: keep-all; }
+      .cn-bid ul { margin: 0; padding-left: 1.1em; display: grid; gap: 8px; font-size: .95rem; line-height: 1.65; color: var(--en-ink); word-break: keep-all; }
+      .cn-bid .cn-src { margin-top: 2px; }
+      .cn-todo { padding: 18px 20px; border: 2px dashed #c6924e; border-radius: 12px; background: #f7efe1; font-size: .95rem; line-height: 1.6; color: var(--en-ink); word-break: keep-all; }
+      .cn-todo b { display: block; font-size: .7rem; letter-spacing: .12em; color: #8a5a1c; margin-bottom: 6px; }
+      .cn-done { padding: 22px; border-radius: 12px; background: #fff; border: 1px solid var(--en-line); line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+    <div id="app" data-prerendered="1"><a class="skip-link" href="#main">본문 바로가기</a>
+    <div class="en-page basic-ko cn-page">
+      <header class="en-bar en-bar--ink">
+        <a class="en-wm" href="/">VIDEO ROASTERY<sup>®</sup></a>
+        <nav class="en-nav" aria-label="메뉴"><a href="/work/">작업</a><a href="/#services">서비스</a><a href="/about/">회사소개</a><a href="/estimate/">문의</a><span class="en-lang"><span class="lang-switch" role="group" aria-label="Language"><a href="/en/" hreflang="en">EN</a><a href="/zh/" hreflang="zh-Hans">简体</a><a href="/zh-hant/" hreflang="zh-Hant">繁體</a></span></span></nav>
+      </header>
+      <main id="main">
+        <section class="en-detail-hero">
+          <div class="cn-hero-grid">
+            <div>
+              <p class="en-eyebrow">Chinese Video · Jeju</p>
+              <h1 class="en-detail-h1">제주 중국어 영상</h1>
+              <p class="en-detail-lead">관광 · 축제 · 크루즈 · 매장 홍보를 중국어 숏폼으로. 제주에서 직접 촬영하고, 샤오홍슈·더우인 규격으로 편집합니다.</p>
+              <p class="cn-zh cn-lead-zh" lang="zh-Hans">济州中文视频制作：旅游、节庆、邮轮与门店宣传短视频，济州实地拍摄，按小红书·抖音规格剪辑。</p>
+              <div class="en-detail-actions">
+                <a class="en-cta-btn" href="#contact">중국어 영상 견적 묻기 ↗</a>
+                <a class="en-detail-link" href="#work">작업 보기</a>
+              </div>
+            </div>
+            <!-- SHOWREEL 자리: ~/work/cn_samples/reel/ 에 쇼릴이 생기면 assets/cn/cn_reel.mp4 로 넣고 아래 div를 <video>로 교체 -->
+            <div class="cn-reel" role="img" aria-label="쇼릴 준비 중">
+              <div>
+                <div class="cn-reel-mark" aria-hidden="true">▶</div>
+                <div class="cn-reel-label">Showreel · 준비 중</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="en-services" id="data">
+          <div class="en-sec-head"><span>DATA</span><span>(03)</span></div>
+          <div class="cn-stats">
+            <div class="cn-stat">
+              <strong>70.2<small>%</small></strong>
+              <span class="cn-stat-t">2025년 제주 외국인 관광객 224만 2,187명 중 중국인 158만 8,107명</span>
+              <span class="cn-zh" lang="zh-Hans">2025年济州外国游客中，中国游客占70.2%。</span>
+              <span class="cn-src">출처: 제주특별자치도관광협회 집계 · <a href="https://www.hankyung.com/article/2026013151057" target="_blank" rel="noopener">한국경제 2026-01-31 보도</a></span>
+            </div>
+            <div class="cn-stat">
+              <strong>81.2<small>%</small></strong>
+              <span class="cn-stat-t">2027년 제주 국제크루즈 405항차 중 중국발 329항차. 이 중 267항차가 서귀포 강정항 입항</span>
+              <span class="cn-zh" lang="zh-Hans">2027年济州国际邮轮405航次中，81.2%从中国出发；其中267航次停靠西归浦江汀港。</span>
+              <span class="cn-src">출처: <a href="https://www.seoul.co.kr/news/newsView.php?id=20261104500078" target="_blank" rel="noopener">서울신문 2026-11-04 보도</a></span>
+            </div>
+            <div class="cn-stat">
+              <strong>10<small>년+</small></strong>
+              <span class="cn-stat-t">제주특별자치도 공식 유튜브(구독자 17.5만)의 마지막 중국어 제목 영상이 10~11년 전</span>
+              <span class="cn-zh" lang="zh-Hans">济州道官方YouTube频道已十余年没有中文视频。</span>
+              <span class="cn-src">출처: <a href="https://www.youtube.com/@jejudo_official/search?query=%E4%B8%AD%E6%96%87" target="_blank" rel="noopener">제주특별자치도 공식 유튜브 채널 내 '中文' 검색</a> (2026-11-30 조회)</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="en-services" id="work">
+          <div class="en-sec-head"><span>WORK</span><span>(05)</span></div>
+          <p class="cn-zh cn-sec-zh" lang="zh-Hans">已交付的小红书视频与自制样片。</p>
+
+          <p class="cn-sub">납품작 · 샤오홍슈</p>
+          <div class="cn-grid cn-grid--two">
+            <figure class="cn-card">
+              <video src="/assets/cn/cn_work_d2.mp4" poster="/assets/cn/cn_work_d2.jpg" controls playsinline muted preload="none" width="720" height="1280"></video>
+              <figcaption>济州傍晚<span>샤오홍슈 세로 영상 · 간체 자막 · 12초</span></figcaption>
+            </figure>
+            <figure class="cn-card">
+              <video src="/assets/cn/cn_work_d4.mp4" poster="/assets/cn/cn_work_d4.jpg" controls playsinline muted preload="none" width="720" height="1280"></video>
+              <figcaption>黑猪肉配什么酒？<span>샤오홍슈 세로 영상 · 간체 자막 · 15초</span></figcaption>
+            </figure>
+          </div>
+
+          <p class="cn-sub">자체 제작 샘플</p>
+          <!-- 샘플 자리: ~/work/cn_samples/A, B, C 에 영상이 생기면 assets/cn/cn_sample_a.mp4 등으로 넣고 .cn-ph 를 <video>로 교체 -->
+          <div class="cn-grid">
+            <figure class="cn-card">
+              <div class="cn-ph" role="img" aria-label="자체 제작 샘플 A 준비 중">SAMPLE A<br />준비 중</div>
+              <figcaption><span class="cn-tag">자체 제작 샘플</span><span>준비 중</span></figcaption>
+            </figure>
+            <figure class="cn-card">
+              <div class="cn-ph" role="img" aria-label="자체 제작 샘플 B 준비 중">SAMPLE B<br />준비 중</div>
+              <figcaption><span class="cn-tag">자체 제작 샘플</span><span>준비 중</span></figcaption>
+            </figure>
+            <figure class="cn-card">
+              <div class="cn-ph" role="img" aria-label="자체 제작 샘플 C 준비 중">SAMPLE C<br />준비 중</div>
+              <figcaption><span class="cn-tag">자체 제작 샘플</span><span>준비 중</span></figcaption>
+            </figure>
+          </div>
+        </section>
+
+        <section class="en-services" id="services">
+          <div class="en-sec-head"><span>SERVICE</span><span>(04)</span></div>
+          <div class="en-svc-list">
+            <div class="en-svc en-svc--static"><span class="en-svc-n">01</span><span class="en-svc-b"><span class="en-svc-t">중국어 숏폼</span><span class="en-svc-d">관광지 · 축제 · 크루즈 하선 안내 · 매장 소개를 15~60초 중국어 자막 영상으로</span><span class="cn-zh" lang="zh-Hans">中文短视频：景点、节庆、邮轮下船指南、门店介绍。</span></span></div>
+            <div class="en-svc en-svc--static"><span class="en-svc-n">02</span><span class="en-svc-b"><span class="en-svc-t">샤오홍슈 · 더우인 세로 영상</span><span class="en-svc-d">9:16 세로 규격, 플랫폼별 자막 위치와 표지 이미지까지</span><span class="cn-zh" lang="zh-Hans">小红书·抖音竖屏视频，含字幕排版与封面。</span></span></div>
+            <div class="en-svc en-svc--static"><span class="en-svc-n">03</span><span class="en-svc-b"><span class="en-svc-t">간체 · 번체판</span><span class="en-svc-d">중국 본토용 간체판과 대만 · 홍콩용 번체판을 같은 영상으로 함께 납품</span><span class="cn-zh" lang="zh-Hans">同一支视频提供简体版（中国大陆）与繁体版（台湾·香港）。</span></span></div>
+            <div class="en-svc en-svc--static"><span class="en-svc-n">04</span><span class="en-svc-b"><span class="en-svc-t">드론 촬영</span><span class="en-svc-d">해안 · 오름 · 항구 · 시설 전경 항공 촬영. 비행 가능 구역과 허가 여부는 사전 확인</span><span class="cn-zh" lang="zh-Hans">无人机航拍：海岸、火山丘、港口与设施全景。</span></span></div>
+          </div>
+        </section>
+
+        <section class="en-services" id="public">
+          <div class="en-sec-head"><span>공공 발주 안내</span><span>Public</span></div>
+          <div class="cn-bid">
+            <p>추정가격 5천만 원 이하 용역은 청년창업기업과 1인 견적 수의계약으로 진행할 수 있습니다. 소기업 · 소상공인과는 2천만 원 초과 1억 원 이하 용역을 2인 이상 견적 수의계약으로 진행할 수 있습니다.</p>
+            <ul>
+              <li>단건 숏폼 · 축제 · 크루즈 영상처럼 범위가 정해진 용역에 맞춘 견적서를 드립니다.</li>
+              <li>간체 · 번체판, 세로 · 가로판을 한 견적에 묶거나 나눠서 낼 수 있습니다.</li>
+            </ul>
+            <span class="cn-src">근거: 지방자치단체를 당사자로 하는 계약에 관한 법률 시행령 제25조 제1항 제5호, 제30조 제1항 제2호. 추정가격은 부가세 제외 금액입니다.</span>
+            <div class="cn-todo"><b>PLACEHOLDER</b>주식회사 비디오로스터리 — 설립 후 기재</div>
+            <span class="cn-zh" lang="zh-Hans">韩国地方政府：青年创业企业可就预估价格5千万韩元以下的服务项目进行单一报价随意合同。</span>
+          </div>
+        </section>
+
+        <section class="section tight en-form-sec" id="contact">
+          <div class="cta-band has-form">
+            <h2>중국어 영상 문의</h2>
+            <p class="cta-note">원하는 영상과 쓰실 곳(샤오홍슈 · 더우인 · 유튜브 · 현장 상영)만 알려주세요. 제작 범위 · 일정 · 견적을 회신드립니다.</p>
+            <p class="contact-trust">평균 1시간 내 응답 · 中文咨询可</p>
+            <form class="consult-form quote-form" id="quote-form" aria-label="제작 견적 요청">
+              <div class="consult-field"><label for="qn_name">이름 / 기관 · 업체명 <span class="req" aria-hidden="true">*</span></label><input id="qn_name" type="text" name="qn_name" placeholder="홍길동 / 제주 ○○과 · ○○카페" required /></div>
+              <div class="consult-field"><label for="qn_contact">연락처 (전화 또는 이메일) <span class="req" aria-hidden="true">*</span></label><input id="qn_contact" type="text" name="qn_contact" placeholder="010-0000-0000 또는 email@example.com" required /></div>
+              <div class="consult-field"><label for="qn_service">필요한 제작 <span class="req" aria-hidden="true">*</span></label><input id="qn_service" type="text" name="qn_service" value="중국어 영상" placeholder="중국어 숏폼 / 샤오홍슈 세로 영상 / 번체판 / 드론" required /></div>
+              <div class="consult-field"><label for="qn_goal">영상을 쓸 곳 · 목적 <span class="req" aria-hidden="true">*</span></label><input id="qn_goal" type="text" name="qn_goal" placeholder="예: 크루즈 하선객 안내 / 샤오홍슈 매장 홍보" required /></div>
+              <div class="consult-field"><label for="qn_reference">참고 영상 링크</label><input id="qn_reference" type="text" name="qn_reference" placeholder="예: 샤오홍슈 · 더우인 · 유튜브 URL" /></div>
+              <div class="consult-field"><label for="qn_assets">보유 자료</label><input id="qn_assets" type="text" name="qn_assets" placeholder="사진 있음 / 기존 영상 있음 / 자료 없음" /></div>
+              <div class="consult-field"><label for="qn_plan">희망 일정 · 예산대</label><input id="qn_plan" type="text" name="qn_plan" placeholder="예: 3월 납품 / 추정가격 500만 원대 · 미정" /></div>
+              <div class="consult-field"><label for="qn_message">문의 내용 <span class="req" aria-hidden="true">*</span></label><textarea id="qn_message" name="qn_message" rows="2" placeholder="예: 축제 홍보 중국어 숏폼 3편 견적 부탁드립니다." required></textarea></div>
+              <button type="submit" class="btn primary">견적 요청 보내기</button>
+              <button type="button" class="btn secondary quote-copy">메일이 안 열리면 내용 복사하기</button>
+              <p class="consult-hint">제출하면 바로 접수됩니다. 보유 자료(사진 · 영상)는 링크로 함께 남겨주세요. 확인 후 견적서로 회신드립니다. (전송이 안 되면 ‘내용 복사하기’로 보내주세요.)</p>
+            </form>
+          </div>
+        </section>
+      </main>
+      <footer class="en-footer ko-foot">
+        <div class="ko-foot-grid">
+          <div class="ko-foot-brand"><strong>VIDEO ROASTERY®</strong><span>제주 촬영 · 전국 온라인 · 캐나다 원격 편집</span></div>
+          <nav aria-label="서비스"><b>서비스</b><a href="/management/">월 관리</a><a href="/video/">영상 제작</a><a href="/homepage/">홈페이지·앱</a></nav>
+          <nav class="ko-foot-jeju" aria-label="제주 업종별 안내"><b>제주 업종별</b><span><a href="/jeju-food-video/">음식점</a><a href="/jeju-restaurant-menu-video/">메뉴 영상</a><a href="/jeju-cafe-reels/">카페</a><a href="/jeju-pension-video/">펜션·숙소</a><a href="/jeju-hotel-promo/">호텔·리조트</a><a href="/jeju-camping-video/">캠핑·글램핑</a><a href="/jeju-activity-video/">체험·투어</a><a href="/jeju-farm-video/">농장</a><a href="/jeju-clinic-video/">병원·한의원</a><a href="/jeju-beauty-video/">뷰티샵</a><a href="/jeju-fitness-video/">헬스·필라테스</a><a href="/jeju-academy-video/">학원</a><a href="/jeju-real-estate-video/">부동산·토지</a><a href="/jeju-homepage/">홈페이지</a></span></nav>
+          <nav aria-label="더보기"><b>더보기</b><a href="/work/">작업 사례</a><a href="/about/">회사소개</a><a href="/estimate/">문의</a><a href="/rememory/">옛 사진 복원</a><a href="/privacy/">개인정보처리방침</a><a href="/en/">English</a></nav>
+        </div>
+      </footer>
+    </div></div>
+    <!-- app.js는 경로별로 #app을 다시 그려서(/cn/ 미등록 → 메인으로 덮어씀) 이 페이지에서는 불러오지 않는다.
+         문의 폼은 app.js setupQuoteForm과 같은 방식(Web3Forms 접수 → 실패 시 mailto, 복사 버튼)으로 아래에 둔다. -->
+    <script>
+      (function () {
+        var EMAIL = "kiwee1223@gmail.com";
+        var KEY = "7996b1d4-cae4-4184-af39-b9022fb22f3a";
+        var form = document.getElementById("quote-form");
+        if (!form) return;
+        var subject = "[Video Roastery] 중국어 영상 견적 요청";
+        var fields = [["qn_name", "이름 / 기관 · 업체명"], ["qn_contact", "연락처"], ["qn_service", "필요한 제작"], ["qn_goal", "영상을 쓸 곳 · 목적"], ["qn_reference", "참고 영상 링크"], ["qn_assets", "보유 자료"], ["qn_plan", "희망 일정 · 예산대"], ["qn_message", "문의 내용"]];
+        function body() {
+          var lines = ["안녕하세요. 중국어 영상 견적 요청드립니다.", ""];
+          fields.forEach(function (f) {
+            var el = form.elements[f[0]];
+            var v = ((el && el.value) || "").trim();
+            lines.push(f[1], "→ " + (v || "(미작성)"), "");
+          });
+          lines.push("──────────", "페이지: " + location.origin + location.pathname);
+          return lines.join("\n");
+        }
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var btn = form.querySelector('button[type="submit"]');
+          var label = btn.textContent;
+          btn.disabled = true; btn.textContent = "보내는 중…";
+          var contact = (form.elements.qn_contact.value || "").trim();
+          var payload = { access_key: KEY, subject: subject, from_name: (form.elements.qn_name.value || "").trim() || "Video Roastery 문의", message: body() };
+          if (/@/.test(contact)) payload.replyto = contact;
+          fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(payload) })
+            .then(function (r) { return r.json(); })
+            .then(function (d) {
+              if (d && d.success) { form.outerHTML = '<div class="cn-done"><strong>접수됐습니다.</strong><br />확인 후 남겨주신 연락처로 회신드립니다.</div>'; return; }
+              throw new Error("fail");
+            })
+            .catch(function () {
+              btn.disabled = false; btn.textContent = label;
+              location.href = "mailto:" + EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body());
+            });
+        });
+        var copyBtn = form.querySelector(".quote-copy");
+        copyBtn.addEventListener("click", function () {
+          var text = "받는 사람: " + EMAIL + "\n제목: " + subject + "\n\n" + body();
+          var done = function () { copyBtn.textContent = "복사됨 — 메일에 붙여넣어 보내주세요"; };
+          if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function () { window.prompt("아래 내용을 복사해 보내주세요:", text); });
+          else window.prompt("아래 내용을 복사해 보내주세요:", text);
+        });
+      })();
+    </script>
+  </body>
+</html>
