@@ -173,9 +173,9 @@ const routes = [
     slug: "brand-film",
     nav: "기업영상",
     badge: "videoroastery.com/brand-film",
-    title: "회사 소개 영상",
-    lead: "브랜드 메시지 · 서비스 설명 · 행사·기관 소개",
-    metaDesc: "회사 이야기가 순서대로 전달되면 설득이 쉬워집니다. 기업 소개·브랜드 메시지·ESG·서비스 안내 영상, 실제 납품 사례를 먼저 보고 상담하세요. 제주 현장·전국 온라인.",
+    title: "기업·기관 홍보영상",
+    lead: "회사 소개 · 브랜드 메시지 · 공모사업 성과영상",
+    metaDesc: "기업 소개·브랜드필름과 기관의 공모사업 성과영상을 제작합니다. 보유 사진으로 만드는 방법, 촬영·그래픽에 따른 견적 기준과 제작 기간을 확인하세요.",
     heroVideo: "brand_film_hero_web.mp4",
     heroImage: "portfolio_video_industrial_brand.jpg",
     cta: "기업 홍보영상 구성 상담받기",
@@ -2503,10 +2503,11 @@ function videoPage() {
         <section class="en-services">
           <div class="en-sec-head"><span>무엇을 만드나요</span><span>(03)</span></div>
           <div class="en-svc-list">${koSvcList([
-            ["01", "기업·기관 홍보영상", "회사·기관 소개, 행사, 캠페인, 인터뷰 영상.", "brand-film"],
+            ["01", "기업·기관 홍보영상", "회사·기관 소개, 행사 기록, 공모사업 성과영상.", "brand-film"],
             ["02", "AI 영상·숏폼", "제품 사진으로 만드는 광고 영상과 릴스·쇼츠.", "ai-shortform"],
             ["03", "드론 촬영", "시설·리조트·행사장 항공 촬영.", "drone"]
           ])}</div>
+          <p class="ko-sec-lead"><a href="${routeHref("brand-film")}#outcome-video">공모사업 성과영상 준비 자료와 견적 기준 ↗</a></p>
         </section>
 
         <section class="en-services" id="work">
@@ -2796,7 +2797,7 @@ const portfolioMedia = {
   "portfolio_covers/site_pawshare_v3.jpg": "https://pawshare-landing.vercel.app",                             // 커뮤니티 → pawshare 랜딩
   // 미사용 실제 사이트 신규 칸(메인컷 대신 스크롤 구간 캡처)
   "portfolio_covers/site_artist_v3.jpg": "https://seo-hyeong-artist.vercel.app",                // 아티스트 음악 페이지
-  "portfolio_covers/site_sanjiro.jpg": "https://www.sanjiro.kr",                       // 산지로 — 실서비스 www.sanjiro.kr (iOS·Android 배포)
+  "portfolio_covers/site_sanjiro.jpg": "https://sanjiro.kr/farmer?ref=videoroastery_portfolio",                       // 산지로 — 실서비스 www.sanjiro.kr (iOS·Android 배포)
   "portfolio_covers/site_muscle.jpg": "https://muscle-booster.vercel.app",                    // 머슬부스터 — 운동 기록 앱
   // 보완: 콘텐츠 페이지 칸 → 어울리는 영상 연결
   "portfolio_covers/content_01.jpg": "portfolio_videos/content_reel_37.mp4",                   // 제품 상세 컷 → 토버스 SUMBI Mist 화장품 숏폼(4K세로)
@@ -3233,6 +3234,9 @@ function quoteForm(opts = {}) {
 function setupQuoteForm() {
   const form = document.querySelector("#quote-form");
   if (!form) return;
+  document.querySelector('[data-quote-guide="outcome"]')?.addEventListener("click", () => {
+    trackEvent("outcome_quote_click", { from: location.pathname });
+  });
   const land = adLandingPages[currentSlug()] || {}; // 광고·농장 랜딩의 폼 문구 덮어쓰기(없으면 공용 그대로)
   const questions = quoteQuestionsFor(land.formFields);
   const buildBody = () => {
@@ -3441,6 +3445,21 @@ function detailPage(route) {
           <div class="en-svc-list">${windows}</div>
         </section>
 
+        ${route.slug === "brand-film" ? `<section class="en-services institution-guide" id="outcome-video" aria-labelledby="outcome-title">
+            <h2 id="outcome-title">사진으로 공모사업 성과영상을 만들 수 있나요?</h2>
+            <p>행사 사진과 기존 영상으로도 사업성과 보고회에서 상영할 영상을 만들 수 있습니다. 먼저 관객에게 보여줄 변화 한 가지를 정하고, 그 변화를 설명할 사진과 확인된 성과 수치를 고릅니다.</p>
+            <h3>견적과 일정은 무엇에 따라 달라지나요?</h3>
+            <dl>
+              <dt>보유 자료 편집</dt><dd>사진 수와 기존 영상 길이, 원하는 완성본 분량을 알려주세요. 자료 선별, 자막, 음악에 필요한 작업을 산정합니다.</dd>
+              <dt>성과 그래픽·내레이션</dt><dd>검토가 끝난 성과 수치나 원고가 있으면 함께 보내주세요. 그래픽 제작, 대본 확인, 녹음 일정을 따로 잡습니다.</dd>
+              <dt>현장 인터뷰 추가</dt><dd>인터뷰 인원, 촬영 장소, 가능한 날짜를 알려주세요. 촬영과 검수 일정을 포함해 안내합니다.</dd>
+            </dl>
+            <h3>사진은 어떤 순서로 준비하나요?</h3>
+            <p>예를 들어 주민 프로그램이라면 ‘시작 전 모습 → 활동 사진 → 참여자가 만든 결과물’ 순서로 골라주세요. 마지막 장면에 넣을 수치와 공개 가능한 사진을 표시하면 첫 편집에 바로 쓸 수 있습니다.</p>
+            <p>상영일과 내부 검토 마감일을 함께 적어주시면 자료를 확인한 뒤 첫 시안일과 납품 가능일을 안내드립니다.</p>
+            <a class="en-cta-btn" href="#contact" data-quote-guide="outcome">보유 자료로 제작 견적 받기 ↗</a>
+          </section>` : ""}
+
         <section class="en-services" id="work">
           <div class="en-sec-head"><span>${routeHasMedia ? "작업 사례" : "화면 예시"}</span><span>${routeHasMedia ? "▶ 눌러서 재생" : ""}</span></div>
           ${portfolioWall(routePortfolioItems, "detail-wall", !routeHasMedia)}
@@ -3456,7 +3475,13 @@ function detailPage(route) {
             <h2>${route.nav} 문의</h2>
             <p class="cta-note">가진 자료만 주세요. 보유 자료와 원하는 결과물만 보내주시면 제작 범위·일정을 정직하게 회신드립니다.</p>
             <p class="contact-trust">평균 1시간 내 응답 · 보유 자료만 있어도 가능</p>
-            ${quoteForm()}
+            ${quoteForm(route.slug === "brand-film" ? { fields: {
+              qn_service: ["필요한 제작", "예: 공모사업 성과영상 / 기업 소개 영상"],
+              qn_goal: ["이 영상으로 이루고 싶은 것 · 어디에 쓸지", "예: 성과보고회 상영 후 홈페이지 게시"],
+              qn_assets: ["보유 자료", "예: 행사 사진 50장, 인터뷰 영상 2편"],
+              qn_plan: ["희망 일정 · 예산대", "예: 상영일, 내부 검토일, 예산 범위"],
+              qn_message: ["문의 내용", "예: 사진 편집과 내레이션을 각각 견적 받고 싶습니다."]
+            } } : {})}
           </div>
         </section>
       </main>
