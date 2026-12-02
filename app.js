@@ -2144,7 +2144,8 @@ const adLandingPages = {
     // 폰 폭(320~360)에서 글자가 잘리지 않게 예시는 짧게, 미리 입력되는 qn_service는 두 줄 칸(textarea)
     formFields: {
       qn_name: ["이름 / 농장명", "김민지 / 제주 ○○농장"],
-      qn_contact: ["연락처 (전화 또는 이메일)", "010-0000-0000 또는 이메일"],
+      qn_phone: ["휴대폰 번호", "010-0000-0000"],
+      qn_contact: ["이메일", "email@example.com"],
       qn_service: ["필요한 항목", "상세페이지 / 스마트스토어 / 인스타그램", "textarea"],
       qn_goal: ["진단받을 스토어 · 상품", "예: 레드향 3kg / 스토어 없음"],
       qn_reference: ["지금 쓰는 스토어 · 상세페이지 링크", "예: 스마트스토어 상품 주소"],
@@ -3193,7 +3194,8 @@ function setupConsultForm() {
 // 견적 요청 폼 — 자료·범위 받아 맞춤 견적서 발송 흐름(금액 미노출)
 const quoteQuestions = [
   ["qn_name", "이름 / 업체명", "text", "김민지 / 제주 ○○카페", true],
-  ["qn_contact", "연락처 (전화 또는 이메일)", "text", "010-0000-0000 또는 email@example.com", true],
+  ["qn_phone", "휴대폰 번호", "tel", "010-0000-0000", true],
+  ["qn_contact", "이메일 (견적서 받을 주소)", "email", "email@example.com"],
   ["qn_service", "필요한 제작", "text", "AI 숏폼 / 드론 / 기업영상 / 홈페이지 등", true],
   ["qn_goal", "이 영상으로 이루고 싶은 것 · 어디에 쓸지", "text", "예: 인스타 릴스로 신메뉴 홍보 / 네이버플레이스 방문 늘리기", true],
   ["qn_reference", "참고 영상 링크 (있으면 견적이 빨라져요)", "text", "예: 유튜브·릴스 URL, 원하는 스타일 영상"],
@@ -3217,7 +3219,11 @@ function quoteForm(opts = {}) {
     const star = required ? ` <span class="req" aria-hidden="true">*</span>` : "";
     const control = type === "textarea"
       ? `<textarea id="${name}" name="${name}" rows="2" placeholder="${placeholder}"${req}></textarea>`
-      : `<input id="${name}" type="text" name="${name}" placeholder="${placeholder}"${req} />`;
+      : type === "tel"
+        ? `<input id="${name}" type="tel" inputmode="tel" autocomplete="tel" name="${name}" placeholder="${placeholder}"${req} />`
+        : type === "email"
+          ? `<input id="${name}" type="email" inputmode="email" autocomplete="email" name="${name}" placeholder="${placeholder}"${req} />`
+          : `<input id="${name}" type="text" name="${name}" placeholder="${placeholder}"${req} />`;
     return `<div class="consult-field"><label for="${name}">${label}${star}</label>${control}</div>`;
   }).join("");
   return `
@@ -3254,11 +3260,20 @@ function setupQuoteForm() {
     // 공백만 넣은 필수 칸은 브라우저 검사를 통과하므로 여기서 비우고 다시 검사(빈 접수 방지)
     const blank = Array.from(form.querySelectorAll("[required]")).filter((f) => !f.value.trim());
     if (blank.length) { blank.forEach((f) => { f.value = ""; }); form.reportValidity(); return; }
+    // 휴대폰 번호는 숫자 9자리 이상이어야 접수(형이 바로 전화할 수 있게)
+    const phoneField = form.elements.qn_phone;
+    if (phoneField) {
+      const digits = phoneField.value.replace(/\D/g, "");
+      phoneField.setCustomValidity(digits.length >= 9 && digits.length <= 12 ? "" : "휴대폰 번호를 확인해 주세요 (예: 010-1234-5678)");
+      if (!phoneField.checkValidity()) { form.reportValidity(); phoneField.addEventListener("input", () => phoneField.setCustomValidity(""), { once: true }); return; }
+    }
     trackEvent("inquiry_quote", { from: location.pathname });
     const submitBtn = form.querySelector('button[type="submit"]');
     if (INQUIRY_FORM_KEY && submitBtn) { submitBtn.dataset.label = submitBtn.textContent; submitBtn.disabled = true; submitBtn.textContent = "보내는 중…"; }
     const c = extractContact(form);
-    const sent = await submitInquiry({ subject, body: buildBody(), name: c.name, replyto: c.replyto });
+    const phone = ((form.elements.qn_phone && form.elements.qn_phone.value) || "").trim();
+    const sendSubject = phone ? `${subject} · ${c.name} ${phone}` : subject;
+    const sent = await submitInquiry({ subject: sendSubject, body: buildBody(), name: c.name, replyto: c.replyto });
     if (sent) { trackEvent("inquiry_quote_sent", { from: location.pathname }); showInquirySuccess(form, land.formSent); return; }
     if (submitBtn && submitBtn.dataset.label) { submitBtn.disabled = false; submitBtn.textContent = submitBtn.dataset.label; }
     window.location.href = `mailto:${consultEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(buildBody())}`;
