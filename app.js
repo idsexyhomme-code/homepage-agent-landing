@@ -584,9 +584,10 @@ function koBar(ink = true, langSub = "") {
 function koFooter() {
   const doors = koDoors.map(([slug, t]) => `<a href="${routeHref(slug)}">${t}</a>`).join("");
   const jeju = jejuIndustryLinks.map(([slug, t]) => `<a href="${routeHref(slug)}">${t}</a>`).join("");
-  return `<footer class="en-footer ko-foot">
+  return `<nav class="ko-fab" aria-label="빠른 문의"><a href="${contactTel}" title="전화 ${contactPhone}">전화<b>${contactPhone}</b></a><a href="${kakaoUrl}" target="_blank" rel="noopener">카카오톡</a><a href="${routeHref("estimate")}#estimate-form">견적 문의</a></nav>
+      <footer class="en-footer ko-foot">
         <div class="ko-foot-grid">
-          <div class="ko-foot-brand"><strong>VIDEO ROASTERY®</strong><span>제주 촬영 · 전국 온라인 · 캐나다 원격 편집</span></div>
+          <div class="ko-foot-brand"><strong>VIDEO ROASTERY®</strong><span>제주 촬영 · 전국 온라인 · 캐나다 원격 편집</span><a class="ko-foot-tel" href="${contactTel}">TEL. ${contactPhone}</a></div>
           <nav aria-label="서비스"><b>서비스</b>${doors}</nav>
           <nav class="ko-foot-jeju" aria-label="제주 업종별 안내"><b>제주 업종별</b><span>${jeju}</span></nav>
           <nav aria-label="더보기"><b>더보기</b><a href="${routeHref("work")}">작업 사례</a><a href="${routeHref("about")}">회사소개</a><a href="${routeHref("estimate")}">문의</a><a href="${routeHref("rememory")}">옛 사진 복원</a><a href="${routeHref("privacy")}">개인정보처리방침</a><a href="${routeHref("en")}">English</a></nav>
@@ -2161,6 +2162,7 @@ const adLandingPages = {
       qn_goal: ["진단받을 스토어 · 상품", "예: 레드향 3kg / 스토어 없음"],
       qn_reference: ["지금 쓰는 스토어 · 상세페이지 링크", "예: 스마트스토어 상품 주소"],
       qn_assets: ["보유 자료", "상품 사진 / 밭 사진 / 없음"],
+      qn_budget: null,
       qn_plan: ["희망 일정", "예: 12월 출하 전 / 미정"],
       qn_message: ["문의 내용", "예: 상세페이지 첫 화면 · 옵션 점검"]
     },
@@ -3213,35 +3215,46 @@ const quoteQuestions = [
   ["qn_goal", "이 영상으로 이루고 싶은 것 · 어디에 쓸지", "text", "예: 인스타 릴스로 신메뉴 홍보 / 네이버플레이스 방문 늘리기", true],
   ["qn_reference", "참고 영상 링크 (있으면 견적이 빨라져요)", "text", "예: 유튜브·릴스 URL, 원하는 스타일 영상"],
   ["qn_assets", "보유 자료", "text", "제품 사진 있음 / 기존 영상 있음 / 자료 없음"],
-  ["qn_plan", "희망 일정 · 예산대", "text", "예: 8월 초 납품 / 예산 100만원대·미정"],
+  ["qn_budget", "예산대", "select", "미정|100만 원 이하|100~300만 원|300~500만 원|500~1,000만 원|1,000만 원 이상"],
+  ["qn_plan", "희망 일정", "text", "예: 1월 중순 납품 / 미정"],
   ["qn_message", "문의 내용", "textarea", "예: 제품 사진으로 릴스 4편 제작 가능할까요?", true]
 ];
 
 // 페이지별 라벨·예시(·형식) 덮어쓰기 {name: [라벨, 예시, 형식?]} — 화면과 메일 본문이 같은 라벨을 쓰도록 한 곳에서 합침
 function quoteQuestionsFor(over) {
   if (!over) return quoteQuestions;
-  return quoteQuestions.map((q) => {
+  return quoteQuestions.filter((q) => over[q[0]] !== null).map((q) => {
     const o = over[q[0]];
     return o ? [q[0], o[0], o[2] || q[2], o[1], q[4]] : q;
   });
 }
 
+// 제작 종류 빠른 선택(누르면 '필요한 제작' 칸에 들어감) — 페이지가 이 칸을 덮어쓰면 표시 안 함
+const quoteServiceChips = ["홍보영상", "AI 영상", "숏폼·릴스", "행사 영상", "드론", "홈페이지"];
 function quoteForm(opts = {}) {
+  const ownService = !!(opts.fields && opts.fields.qn_service);
   const fields = quoteQuestionsFor(opts.fields).map(([name, label, type, placeholder, required]) => {
     const req = required ? " required" : "";
     const star = required ? ` <span class="req" aria-hidden="true">*</span>` : "";
-    const control = type === "textarea"
+    const chips = name === "qn_service" && !ownService
+      ? `<div class="qn-chips" role="group" aria-label="제작 종류 빠른 선택">${quoteServiceChips.map((c) => `<button type="button" class="qn-chip" aria-pressed="false" data-chip="${c}">${c}</button>`).join("")}</div>`
+      : "";
+    const control = type === "select"
+      ? `<select id="${name}" name="${name}"${req}><option value="">선택</option>${placeholder.split("|").map((o) => `<option>${o}</option>`).join("")}</select>`
+      : type === "textarea"
       ? `<textarea id="${name}" name="${name}" rows="2" placeholder="${placeholder}"${req}></textarea>`
       : type === "tel"
         ? `<input id="${name}" type="tel" inputmode="tel" autocomplete="tel" name="${name}" placeholder="${placeholder}"${req} />`
         : type === "email"
           ? `<input id="${name}" type="email" inputmode="email" autocomplete="email" name="${name}" placeholder="${placeholder}"${req} />`
           : `<input id="${name}" type="text" name="${name}" placeholder="${placeholder}"${req} />`;
-    return `<div class="consult-field"><label for="${name}">${label}${star}</label>${control}</div>`;
+    return `<div class="consult-field"><label for="${name}">${label}${star}</label>${control}${chips}</div>`;
   }).join("");
+  const consent = `<label class="qn-consent"><input type="checkbox" name="qn_agree" required /> <span>개인정보 수집·이용 동의 (이름·휴대폰·이메일 · 견적 회신용) <a href="${routeHref("privacy")}" target="_blank" rel="noopener">처리방침</a></span></label>`;
   return `
     <form class="consult-form quote-form" id="quote-form"${opts.post ? ' method="post"' : ""} aria-label="${opts.label || "제작 견적 요청"}">
       ${fields}
+      ${consent}
       <button type="submit" class="btn primary">${opts.submit || "견적 요청 보내기"}</button>
       <button type="button" class="btn secondary quote-copy">${opts.copy || "메일이 안 열리면 내용 복사하기"}</button>
       <p class="consult-hint">${opts.hint || "제출하면 바로 접수됩니다. 보유 자료(사진·영상)는 링크로 함께 남겨주세요. 확인 후 맞춤 견적서로 회신드립니다. (전송이 안 되면 ‘내용 복사하기’로 보내주세요.)"}</p>
@@ -3268,6 +3281,17 @@ function setupQuoteForm() {
     return lines.join("\n");
   };
   const subject = land.formSubject || "[Video Roastery] 제작 견적 요청";
+  const svc = form.elements.qn_service;
+  form.querySelectorAll(".qn-chip").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      const v = chip.dataset.chip;
+      const list = (svc.value || "").split(",").map((x) => x.trim()).filter(Boolean);
+      const on = chip.getAttribute("aria-pressed") === "true";
+      const next = on ? list.filter((x) => x !== v) : list.concat(list.includes(v) ? [] : [v]);
+      chip.setAttribute("aria-pressed", on ? "false" : "true");
+      svc.value = next.join(", ");
+    });
+  });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
     // 공백만 넣은 필수 칸은 브라우저 검사를 통과하므로 여기서 비우고 다시 검사(빈 접수 방지)
