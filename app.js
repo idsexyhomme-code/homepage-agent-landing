@@ -830,7 +830,7 @@ function estimatePage() {
           <div class="cta-band has-form">
             <h2>견적 요청하기</h2>
             <p class="cta-note">보유 자료와 원하는 결과물만 적어주시면, 제작 범위·일정을 확인해 맞춤 견적서로 회신드립니다.</p>
-            <p class="contact-trust">평균 1시간 내 응답 · 중간 수수료 없이 직접 거래 · 40+ 실제 제작 영상</p>
+            <p class="contact-trust">중간 수수료 없이 직접 거래 · 40+ 실제 제작 영상</p>
             ${quoteForm()}
           </div>
         </section>
@@ -1809,7 +1809,7 @@ function freePage() {
           <div class="cta-band has-form">
             <h2>무료 샘플 컷 신청</h2>
             <p class="cta-note">업종과 제품/공간 사진(링크 또는 설명)만 남겨주세요. 확인 후 무료 샘플 컷 3장을 만들어 연락드립니다.</p>
-            <p class="contact-trust">이번 달 선착순 5팀 · 평균 1시간 내 응답 · 마음에 들 때만 진행</p>
+            <p class="contact-trust">이번 달 선착순 5팀 · 마음에 들 때만 진행</p>
             ${quoteForm()}
           </div>
         </section>
@@ -2254,7 +2254,7 @@ function adLandingPage(key) {
           <div class="cta-band has-form">
             <h2>AI 영상 견적 문의</h2>
             <p class="cta-note">사진과 쓰실 곳만 알려주세요. 확인 후 무료 샘플 컷 3장과 함께 제작 범위·견적을 회신드립니다.</p>
-            <p class="contact-trust">평균 1시간 내 응답 · 촬영·방문 없이 · 마음에 들 때만 진행</p>
+            <p class="contact-trust">촬영·방문 없이 · 마음에 들 때만 진행</p>
             ${quoteForm()}
           </div>
         </section>
@@ -3145,7 +3145,7 @@ function showInquirySuccess(form, html) {
   box.className = "consult-sent";
   box.setAttribute("role", "status");
   box.innerHTML = html ||
-    "<strong>접수됐습니다 ✓</strong><br>확인 후 회신드릴게요. 평균 1시간 내 응답 · 마음에 들 때만 진행합니다.";
+    "<strong>접수됐습니다 ✓</strong><br>확인 후 회신드릴게요.";
   form.replaceWith(box);
 }
 
@@ -3507,7 +3507,7 @@ function detailPage(route) {
           <div class="cta-band has-form">
             <h2>${route.nav} 문의</h2>
             <p class="cta-note">가진 자료만 주세요. 보유 자료와 원하는 결과물만 보내주시면 제작 범위·일정을 정직하게 회신드립니다.</p>
-            <p class="contact-trust">평균 1시간 내 응답 · 보유 자료만 있어도 가능</p>
+            <p class="contact-trust">보유 자료만 있어도 가능</p>
             ${quoteForm()}
           </div>
         </section>
