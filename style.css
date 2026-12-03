@@ -3429,3 +3429,16 @@ p { text-wrap: pretty; }
   .farm-page .en-nav a{ position:relative; font-size:.76rem; }
   .farm-page .en-nav a::after{ content:""; position:absolute; top:-9px; bottom:-12px; left:-4px; right:-4px; }
 }
+
+/* 대표 전화 — 모바일 상단에서만 노출(데스크톱은 문의 페이지 연락처 줄로) */
+.ko-call{ display:none; }
+@media(max-width:560px){
+  .ko-call{ display:inline-flex; align-items:center; gap:6px; margin-left:auto; padding:6px 11px; border:1px solid currentColor; border-radius:999px; font-size:.74rem; font-weight:700; letter-spacing:.02em; color:rgba(255,255,255,.95); text-decoration:none; line-height:1; white-space:nowrap; }
+  .en-bar--ink .ko-call{ color:var(--en-ink); }
+}
+.ko-contact-rows{ margin:26px 0 0; border-top:1px solid var(--en-line, rgba(0,0,0,.14)); max-width:560px; }
+.ko-contact-rows div{ display:grid; grid-template-columns:96px 1fr; align-items:center; padding:14px 0; border-bottom:1px solid var(--en-line, rgba(0,0,0,.14)); }
+.ko-contact-rows dt{ font-size:.8rem; font-weight:700; color:var(--en-sub); }
+.ko-contact-rows dd{ margin:0; font-size:1rem; font-weight:600; }
+.ko-contact-rows a{ color:var(--en-ink); text-decoration:none; }
+.ko-contact-rows a:hover{ text-decoration:underline; }

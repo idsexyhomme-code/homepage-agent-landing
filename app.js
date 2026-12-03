@@ -568,9 +568,16 @@ const jejuIndustryLinks = [
   ["jeju-clinic-video", "병원·한의원"], ["jeju-beauty-video", "뷰티샵"], ["jeju-fitness-video", "헬스·필라테스"], ["jeju-academy-video", "학원"],
   ["jeju-real-estate-video", "부동산·토지"], ["jeju-homepage", "홈페이지"]
 ];
+// 대표 전화 — 모바일 상단 바로 걸기 + 문의 페이지 연락처 줄
+const contactPhone = "010-2071-6657";
+const contactTel = "tel:01020716657";
+function koCall() {
+  return `<a class="ko-call" href="${contactTel}" aria-label="전화 문의 ${contactPhone}"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg><span>${contactPhone}</span></a>`;
+}
 function koBar(ink = true, langSub = "") {
   return `<header class="en-bar${ink ? " en-bar--ink" : ""}">
         <a class="en-wm" href="${routeHref()}">VIDEO ROASTERY<sup>®</sup></a>
+        ${koCall()}
         <nav class="en-nav" aria-label="메뉴"><a href="${routeHref("work")}">작업</a><a href="${sectionHref("services")}">서비스</a><a href="${routeHref("about")}">회사소개</a><a href="${routeHref("estimate")}">문의</a><span class="en-lang">${langSwitch("ko", langSub)}</span></nav>
       </header>`;
 }
@@ -798,6 +805,10 @@ function estimatePage() {
           <p class="en-eyebrow">견적 안내</p>
           <h1 class="en-detail-h1">맞춤 견적</h1>
           <p class="en-detail-lead">고정 가격 없음 · 보유 자료 기준 견적서</p>
+          <dl class="ko-contact-rows">
+            <div><dt>전화 문의</dt><dd><a href="${contactTel}">${contactPhone}</a></dd></div>
+            <div><dt>이메일</dt><dd><a href="mailto:${consultEmail}">${consultEmail}</a></dd></div>
+          </dl>
           <div class="en-detail-actions">
             <a class="en-cta-btn" href="#estimate-form">견적 요청하기 ↗</a>
             ${kakaoUrl ? `<a class="en-detail-link" href="${kakaoUrl}" target="_blank" rel="noopener">카카오톡으로 먼저 물어보기</a>` : ""}
@@ -2183,6 +2194,7 @@ function adLandingPage(key) {
     <div class="en-page basic-ko">
       <header class="en-bar en-bar--ink">
         <a class="en-wm" href="${routeHref()}">VIDEO ROASTERY<sup>®</sup></a>
+        ${koCall()}
         <nav class="en-nav" aria-label="메뉴"><a href="#work">제작 사례</a><a href="#how">진행 방법</a><a href="#contact">견적 문의</a></nav>
       </header>
       <main id="main">
@@ -2265,6 +2277,7 @@ function farmLandingPage(d) {
     <div class="en-page basic-ko farm-page">
       <header class="en-bar en-bar--ink">
         <a class="en-wm" href="${routeHref()}">VIDEO ROASTERY<sup>®</sup></a>
+        ${koCall()}
         <nav class="en-nav" aria-label="메뉴"><a href="#work">제작 사례</a><a href="#how">진행 순서</a><a href="#contact">무료 진단</a></nav>
       </header>
       <main id="main">
