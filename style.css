@@ -3460,3 +3460,11 @@ p { text-wrap: pretty; }
 .ko-fab a:hover{ transform:translateY(-1px); }
 @media(max-width:560px){ .ko-fab{ display:none; } }
 .ko-foot-tel{ display:block; margin-top:6px; color:inherit; text-decoration:none; font-weight:700; }
+
+.institution-guide { color: inherit; }
+.institution-guide h2 { margin: 0 0 1rem; font-size: clamp(1.5rem, 4vw, 2.4rem); line-height: 1.3; }
+.institution-guide h3 { margin: 1.8rem 0 .55rem; font-size: 1.15rem; }
+.institution-guide p, .institution-guide dl { max-width: 50rem; line-height: 1.75; word-break: keep-all; }
+.institution-guide dt { font-weight: 700; margin-top: .8rem; }
+.institution-guide dd { margin: .1rem 0 0; }
+.institution-guide .en-cta-btn { margin-top: 1rem; }

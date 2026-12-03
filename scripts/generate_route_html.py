@@ -52,7 +52,7 @@ PAGES = [
     {
         "slug": "brand-film",
         "title": "비디오 로스터리 | 기업 홍보영상·브랜드필름 제작",
-        "description": "기업 소개, 브랜드 메시지, ESG, 서비스 설명을 장면 흐름으로 정리해 설득력 있는 영상으로 만듭니다.",
+        "description": "기업 소개·브랜드필름과 기관의 공모사업 성과영상을 제작합니다. 보유 사진으로 만드는 방법, 촬영·그래픽에 따른 견적 기준과 제작 기간을 확인하세요.",
         "service": "기업 홍보영상 제작 상담",
         "image": "portfolio_video_industrial_brand.jpg",
         "og": "og_brand_film.jpg",
