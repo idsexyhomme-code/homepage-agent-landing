@@ -1803,6 +1803,7 @@ function freePage() {
         <section class="en-services">
           <div class="en-sec-head"><span>업종·서비스별 맞춤 제안</span><span>${secCount(industryLinks)}</span></div>
           <div class="en-svc-list">${industryLinks}</div>
+          <p class="ko-sec-lead"><a href="${routeHref("ai-video")}">사진으로 홍보영상 제작 ↗</a></p>
         </section>
 
         <section class="section tight en-form-sec" id="free-form">
@@ -2078,14 +2079,16 @@ function industryPage(key) {
 // 데이터맵 1개 + 렌더 함수 1개 — 키워드 그룹별 랜딩을 늘릴 때는 항목만 추가(셸·sitemap 동반).
 const adLandingPages = {
   "ai-video": {
-    kicker: "AI 영상제작 · 촬영 없이 사진만으로",
-    h1: "AI 영상 제작",
-    lead: "제품·매장·서비스 사진 · 촬영·모델·스튜디오 없음",
-    title: "AI 영상제작 업체 | 촬영 없이 사진만으로 광고·홍보영상 — 비디오 로스터리",
-    desc: "AI 영상제작 전문. 촬영 없이 제품·매장 사진만으로 광고·홍보 영상을 만듭니다. 실제 제작 사례를 먼저 보고, 무료 샘플 컷 3장으로 시작하세요. 제주 스튜디오 · 전국 온라인.",
-    cta: "AI 영상 견적 받기",
+    kicker: "사진으로 홍보영상 · AI 영상제작",
+    h1: "사진으로 만드는 홍보영상",
+    lead: "제품·매장·행사 사진 · 촬영·모델·스튜디오 없음",
+    title: "비디오 로스터리 | 사진으로 홍보영상 제작·AI 영상제작",
+    desc: "사진으로 홍보영상 제작. 촬영 없이 제품·매장·행사 사진만으로 광고·홍보 AI 영상. 공공기관·기업 140건+ 납품 스튜디오의 실제 제작 사례, 무료 샘플 컷 3장 먼저. 제주 · 전국 온라인.",
+    cta: "사진 홍보영상 견적 받기",
+    workHead: "사진으로 만든 실제 사례",
+    formH: "사진 홍보영상 견적 문의",
     portfolioSlug: "ai-shortform",
-    prefillService: "AI 영상제작",
+    prefillService: "사진으로 홍보영상 (AI 영상)",
     formats: [
       ["제품 광고 숏폼", "제품 사진만으로 릴스·쇼츠·틱톡 세로 광고. 첫 3초에 시선을 잡는 구성."],
       ["브랜드·캠페인 영상", "브랜드 무드와 메시지를 담은 캠페인 영상. 실사 촬영이 어려운 장면도 AI로."],
@@ -2105,6 +2108,55 @@ const adLandingPages = {
       ["만든 영상은 어디에 쓸 수 있나요?", "인스타 릴스·유튜브·틱톡·네이버플레이스·매장 TV·온라인 광고 등 상담 때 정한 범위 안에서 자유롭게 쓰실 수 있습니다. 쓰실 곳에 맞춰 화면비를 맞춰 드려요."],
       ["비용은 어떻게 되나요?", "고정가 대신 편수·구성에 맞춰 견적을 드립니다. 테스트 1건부터 월간 소재팩·광고 확장팩까지, 무료 샘플 컷을 보신 뒤 필요한 만큼만 정하시면 됩니다."],
       ["제주가 아니어도 되나요?", "네. 사진만 주고받으면 되기 때문에 전국 어디든 온라인으로 진행됩니다."]
+    ]
+  },
+  // 공모사업 성과영상 — 12/2 사회복지기관 실제 문의(사진 106장 → 3분 50초) 기준. 금액 미표기, 3단 구성은 형 견적 메일과 같은 범위.
+  "outcome-video": {
+    kicker: "공모사업 · 사업성과 보고",
+    h1: "공모사업 성과영상",
+    lead: "보유 사진·영상 편집 · 성과 그래픽 · 내레이션 · 결과보고 서류",
+    title: "비디오 로스터리 | 공모사업 성과영상·사업성과 홍보영상 제작",
+    desc: "공모사업 성과영상·사업성과 홍보영상 제작. 보유 사진·영상 편집, 성과 수치 그래픽, 성우 내레이션, 2분 요약본. 세금계산서·견적서·거래명세서 발행. 사회복지기관·공공기관·비영리 단체 납품.",
+    cta: "성과영상 견적 받기",
+    workHead: "영상 납품 사례",
+    formH: "성과영상 견적 문의",
+    formNote: "사진 수 · 영상 길이 · 상영일 · 결과보고 마감일",
+    formTrust: "세금계산서 발행 · 견적서 · 거래명세서",
+    proof3: ["7일", "첫 시안까지 —<br>자료 받은 날부터"],
+    noOffer: true,
+    portfolioSlug: "brand-film",
+    prefillService: "공모사업 성과영상",
+    formFields: {
+      qn_service: ["필요한 제작", "예: 공모사업 성과영상 / 사업성과 보고회 상영"],
+      qn_goal: ["이 영상으로 이루고 싶은 것 · 어디에 쓸지", "예: 성과보고회 상영 후 홈페이지 게시"],
+      qn_assets: ["보유 자료", "예: 행사 사진 100장, 영상 3분"],
+      qn_plan: ["희망 일정", "예: 상영일, 결과보고 마감일"],
+      qn_message: ["문의 내용", "예: 사진 편집과 내레이션 각각 견적"]
+    },
+    formats: [
+      ["보유 자료 편집", "사진·기존 영상 선별 · 자막 · 저작권 해결 음악 · 3~4분 본편"],
+      ["성과 그래픽 · 내레이션", "확인된 성과 수치 그래픽 · 성우 내레이션 · 원고 정리"],
+      ["요약본 · 숏폼", "성과보고회·SNS용 2분 요약본 · 세로 숏폼"],
+      ["현장 인터뷰 추가", "참여자·담당자 인터뷰 촬영 · 제주 현장"]
+    ],
+    steps: [
+      ["자료 링크", "사진·영상 구글 드라이브·네이버 MYBOX 링크 · 상영일 · 결과보고 마감일"],
+      ["구성안", "보여줄 변화 한 가지 · 사진 순서(시작 전 → 활동 → 결과물) · 마지막 장면 수치"],
+      ["첫 시안 · 수정", "자료 받은 날부터 7일 안 첫 시안 · 수정 2회 · 10일 안 마무리"],
+      ["납품 · 서류", "본편·요약본 파일 · 세금계산서 · 견적서 · 거래명세서"]
+    ],
+    tiers: [
+      ["기본", "보유 사진·영상 편집 · 3~4분 본편 · 자막 · 음악 · 수정 2회"],
+      ["추천", "기본 + 성과 수치 그래픽 + 성우 내레이션 + 2분 요약본"],
+      ["확장", "추천 + 세로 숏폼 3편 + 유튜브 썸네일"]
+    ],
+    faq: [
+      ["사진만으로 성과영상이 되나요?", "네. 행사·활동 사진과 짧은 영상만으로 3~4분 본편을 만듭니다. 사진 100장 안팎이면 충분하고, 흐리거나 겹치는 사진은 선별 단계에서 걸러 드립니다."],
+      ["견적은 무엇에 따라 달라지나요?", "자료 편집만인지, 성과 그래픽·내레이션·요약본·인터뷰 촬영이 더해지는지에 따라 달라집니다. 사진 수·영상 길이·완성 분량을 알려 주시면 구성별 견적을 함께 드립니다."],
+      ["결과보고 서류도 준비되나요?", "세금계산서를 발행하고 견적서·거래명세서를 준비해 드립니다. 공모사업에서 정한 서식이 있으면 맞춰 드립니다."],
+      ["제작 기간은 얼마나 걸리나요?", "자료를 받은 날부터 7일 안에 첫 시안, 수정까지 10일 안에 마무리하는 것이 기본입니다. 상영일이 급하면 먼저 알려 주세요."],
+      ["참여자 얼굴이 나와도 되나요?", "기관에서 공개 동의 범위를 확인해 주시면, 동의가 없는 컷은 흐림 처리하거나 빼 드립니다."],
+      ["제주 밖 기관도 되나요?", "네. 자료를 링크로 주고받으면 전국 어디든 온라인으로 진행됩니다."]
     ]
   },
   // 농장 사장님 랜딩 — 비디오 로스터리 단독 페이지(utm_campaign=farm_store). 2026-11-22 형: 산지로와 섞지 않음 → 산지로 사례·FAQ·문구 없음.
@@ -2189,8 +2241,9 @@ function adLandingPage(key) {
   const items = portfolioItemsForRoute({ slug: d.portfolioSlug }).slice(0, 9); // 모바일 세로 스크롤 과다 방지 — 폼까지 빨리 닿게
   if (items[0]) items[0] = { ...items[0], size: "large" };
   const hasMedia = items.some((item) => portfolioLink(item));
-  const tiers = (pricingGroups.find((g) => g.slug === d.portfolioSlug) || { tiers: [] }).tiers
+  const tiers = d.tiers ? list(d.tiers) : (pricingGroups.find((g) => g.slug === d.portfolioSlug) || { tiers: [] }).tiers
     .map((t, i) => `<div class="en-svc en-svc--static"><span class="en-svc-n">${String(i + 1).padStart(2, "0")}</span><span class="en-svc-b"><span class="en-svc-t">${t.tier}</span><span class="en-svc-d">${t.inc}</span></span></div>`).join("");
+  const proof3 = d.proof3 || ["3장", "무료 샘플 컷 먼저 —<br>마음에 들 때만 본 제작 진행"];
   return `
     <a class="skip-link" href="#main">본문 바로가기</a>
     <div class="en-page basic-ko">
@@ -2215,30 +2268,30 @@ function adLandingPage(key) {
           <div class="en-proof-grid">
             <div class="en-proof-item"><strong>140+</strong><span>누적 프로젝트 —<br>기업·공공·교육·의료·식품·IT까지</span></div>
             <div class="en-proof-item"><strong>10년</strong><span>한 기관과 이어온 다년 작업 —<br>공공·기업 반복 계약으로 검증된 신뢰</span></div>
-            <div class="en-proof-item"><strong>3장</strong><span>무료 샘플 컷 먼저 —<br>마음에 들 때만 본 제작 진행</span></div>
+            <div class="en-proof-item"><strong>${proof3[0]}</strong><span>${proof3[1]}</span></div>
           </div>
         </section>
 
         <section class="en-services" id="work">
-          <div class="en-sec-head"><span>실제 AI 제작 사례</span><span>${hasMedia ? "▶ 눌러서 재생" : ""}</span></div>
+          <div class="en-sec-head"><span>${d.workHead || "실제 AI 제작 사례"}</span><span>${hasMedia ? "▶ 눌러서 재생" : ""}</span></div>
           ${portfolioWall(items, "detail-wall ad-wall", !hasMedia)}
         </section>
 
         <section class="en-services">
-          <div class="en-sec-head"><span>무엇을 만들 수 있나요</span><span>${secCount(formats)}</span></div>
+          <div class="en-sec-head"><span>제작 범위</span><span>${secCount(formats)}</span></div>
           <div class="en-svc-list">${formats}</div>
         </section>
 
         <section class="en-services" id="how">
-          <div class="en-sec-head"><span>이렇게 진행돼요</span><span>${secCount(steps)}</span></div>
+          <div class="en-sec-head"><span>진행 순서</span><span>${secCount(steps)}</span></div>
           <div class="en-svc-list">${steps}</div>
         </section>
 
-        <a class="en-offer" href="#contact">
+        ${d.noOffer ? "" : `<a class="en-offer" href="#contact">
           <span class="en-offer-k">이번 달 선착순 5팀 · 무료</span>
           <span class="en-offer-t">사진 보내주시면 샘플 컷 3장을 무료로 먼저 만들어 드려요</span>
           <span class="en-offer-x" aria-hidden="true">무료 샘플 컷 받기 ↗</span>
-        </a>
+        </a>`}
 
         <section class="en-services">
           <div class="en-sec-head"><span>진행 방식</span><span>${secCount(tiers)}</span></div>
@@ -2252,10 +2305,10 @@ function adLandingPage(key) {
 
         <section class="section tight en-form-sec" id="contact">
           <div class="cta-band has-form">
-            <h2>AI 영상 견적 문의</h2>
-            <p class="cta-note">사진과 쓰실 곳만 알려주세요. 확인 후 무료 샘플 컷 3장과 함께 제작 범위·견적을 회신드립니다.</p>
-            <p class="contact-trust">촬영·방문 없이 · 마음에 들 때만 진행</p>
-            ${quoteForm()}
+            <h2>${d.formH || "AI 영상 견적 문의"}</h2>
+            <p class="cta-note">${d.formNote || "사진 · 쓰실 곳 · 무료 샘플 컷 3장과 함께 제작 범위·견적 회신"}</p>
+            <p class="contact-trust">${d.formTrust || "촬영·방문 없이 · 마음에 들 때만 진행"}</p>
+            ${quoteForm(d.formFields ? { fields: d.formFields } : {})}
           </div>
         </section>
       </main>
@@ -2523,7 +2576,7 @@ function videoPage() {
             ["02", "AI 영상·숏폼", "제품 사진으로 만드는 광고 영상과 릴스·쇼츠.", "ai-shortform"],
             ["03", "드론 촬영", "시설·리조트·행사장 항공 촬영.", "drone"]
           ])}</div>
-          <p class="ko-sec-lead"><a href="${routeHref("brand-film")}#outcome-video">공모사업 성과영상 준비 자료와 견적 기준 ↗</a></p>
+          <p class="ko-sec-lead"><a href="${routeHref("outcome-video")}">공모사업 성과영상 ↗</a> · <a href="${routeHref("ai-video")}">사진으로 홍보영상 제작 ↗</a></p>
         </section>
 
         <section class="en-services" id="work">
@@ -3497,20 +3550,8 @@ function detailPage(route) {
           <div class="en-svc-list">${windows}</div>
         </section>
 
-        ${route.slug === "brand-film" ? `<section class="en-services institution-guide" id="outcome-video" aria-labelledby="outcome-title">
-            <h2 id="outcome-title">사진으로 공모사업 성과영상을 만들 수 있나요?</h2>
-            <p>행사 사진과 기존 영상으로도 사업성과 보고회에서 상영할 영상을 만들 수 있습니다. 먼저 관객에게 보여줄 변화 한 가지를 정하고, 그 변화를 설명할 사진과 확인된 성과 수치를 고릅니다.</p>
-            <h3>견적과 일정은 무엇에 따라 달라지나요?</h3>
-            <dl>
-              <dt>보유 자료 편집</dt><dd>사진 수와 기존 영상 길이, 원하는 완성본 분량을 알려주세요. 자료 선별, 자막, 음악에 필요한 작업을 산정합니다.</dd>
-              <dt>성과 그래픽·내레이션</dt><dd>검토가 끝난 성과 수치나 원고가 있으면 함께 보내주세요. 그래픽 제작, 대본 확인, 녹음 일정을 따로 잡습니다.</dd>
-              <dt>현장 인터뷰 추가</dt><dd>인터뷰 인원, 촬영 장소, 가능한 날짜를 알려주세요. 촬영과 검수 일정을 포함해 안내합니다.</dd>
-            </dl>
-            <h3>사진은 어떤 순서로 준비하나요?</h3>
-            <p>예를 들어 주민 프로그램이라면 ‘시작 전 모습 → 활동 사진 → 참여자가 만든 결과물’ 순서로 골라주세요. 마지막 장면에 넣을 수치와 공개 가능한 사진을 표시하면 첫 편집에 바로 쓸 수 있습니다.</p>
-            <p>상영일과 내부 검토 마감일을 함께 적어주시면 자료를 확인한 뒤 첫 시안일과 납품 가능일을 안내드립니다.</p>
-            <a class="en-cta-btn" href="#contact" data-quote-guide="outcome">보유 자료로 제작 견적 받기 ↗</a>
-          </section>` : ""}
+        ${route.slug === "ai-shortform" ? `<p class="ko-sec-lead"><a href="${routeHref("ai-video")}">사진으로 홍보영상 제작 ↗</a></p>` : ""}
+        ${route.slug === "brand-film" ? `<p class="ko-sec-lead" id="outcome-video"><a href="${routeHref("outcome-video")}" data-quote-guide="outcome">공모사업 성과영상 ↗</a></p>` : ""}
 
         <section class="en-services" id="work">
           <div class="en-sec-head"><span>${routeHasMedia ? "작업 사례" : "화면 예시"}</span><span>${routeHasMedia ? "▶ 눌러서 재생" : ""}</span></div>

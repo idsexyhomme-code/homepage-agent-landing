@@ -25,6 +25,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_DIRS = {".git", "_overnight", "node_modules", "scripts", "assets", ".vercel", ".claude"}
 APP_RE = re.compile(r'<div id="app"(?: data-prerendered="1")?>.*?</div>\s*(?=<script src="[^"]*app\.js[^"]*")', re.S)
+FAQ_PR_RE = re.compile(r'\s*<script type="application/ld\+json" data-faq-pr>.*?</script>', re.S)
 NOSCRIPT_RE = re.compile(r"\s*<noscript><section class=\"noscript-fallback\">.*?</noscript>", re.S)
 
 CAPTURE_JS = """
@@ -82,10 +83,15 @@ def main():
             page = ctx.new_page()
             for slug, f in pages:
                 url = f"{origin}/{slug + '/' if slug else ''}"
+                # 지난번에 박아 둔 FAQ JSON-LD는 먼저 걷어 내야 app.js가 현재 FAQ로 다시 만든다(내용 바뀌면 갱신)
+                cur = f.read_text(encoding="utf-8")
+                if FAQ_PR_RE.search(cur):
+                    f.write_text(FAQ_PR_RE.sub("", cur), encoding="utf-8")
                 try:
                     page.goto(url, wait_until="domcontentloaded", timeout=30000)
                     page.wait_for_function("window.__vrFirst !== null", timeout=15000)
                     markup = page.evaluate("window.__vrFirst")
+                    faq_ld = page.evaluate("(document.querySelector('script[data-faq-dyn]')||{}).textContent||''")
                 except Exception as e:  # noqa: BLE001
                     print(f"  ✗ /{slug} 렌더 실패: {e}")
                     fail += 1
@@ -102,6 +108,10 @@ def main():
                 html = f.read_text(encoding="utf-8")
                 html = NOSCRIPT_RE.sub("", html)
                 new = APP_RE.sub(lambda m: f'<div id="app" data-prerendered="1">{markup}</div>\n    ', html, count=1)
+                # 런타임에만 붙던 FAQPage 구조화 데이터를 정적 head에 박는다 — 네이버 Yeti는 JS를 안 돌려서 못 읽음
+                if faq_ld:
+                    safe = faq_ld.replace("</", "<\\/")
+                    new = new.replace("</head>", f'    <script type="application/ld+json" data-faq-pr>{safe}</script>\n  </head>', 1)
                 f.write_text(new, encoding="utf-8")
                 text = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", re.sub(r"(?is)<(script|style)[^>]*>.*?</\1>", "", markup))).strip()
                 print(f"  ✓ /{slug:<40} 본문 {len(text):>5}자")
