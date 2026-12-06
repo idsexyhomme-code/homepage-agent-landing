@@ -518,7 +518,7 @@ function asset(name) {
   return `${basePath}/assets/${name}`;
 }
 
-const imgMeta = {"card_wedding.jpg":[1080,1080],"portfolio_video_esg_brand.jpg":[1200,750],"og_main.jpg":[1200,630],"portfolio_drone_wedding_wide.jpg":[960,540],"portfolio_drone_coast_cliff.jpg":[1100,619],"portfolio_wedding_beach_privacy.jpg":[960,540],"portfolio_automation_examples.jpg":[1200,750],"portfolio_drone_farm_terrace.jpg":[1280,720],"portfolio_content_reels_page.jpg":[540,960],"portfolio_automation_task_flow.jpg":[1200,750],"profile_symbol.png":[428,428],"portfolio_video_corporate_main.jpg":[1200,750],"card_ai_shortform_photo.jpg":[1200,1200],"portfolio_drone_coast_field.jpg":[1100,619],"portfolio_wedding_bouquet_lens.jpg":[1200,750],"muscle_booster.png":[1710,875],"portfolio_drone_grid_supplement.jpg":[960,540],"portfolio_automation_homepage_flow.jpg":[1200,750],"portfolio_drone_night_exterior_clean.jpg":[1200,750],"apple-touch-icon.png":[180,180],"videoroastery.png":[1710,875],"card_inquiry_agent_photo.jpg":[1200,1200],"danggeun_ad_homepage_ai_1080.jpg":[1080,1080],"portfolio_drone_topdown_garden.jpg":[960,540],"portfolio_drone_coastal_overview_clean.jpg":[960,600],"portfolio_content_request_form.jpg":[1200,750],"card_homepage.jpg":[1080,1080],"card_rememory.jpg":[1080,1080],"portfolio_covers/ai_nadaum_case.webp":[720,470],"rememory_before.jpg":[780,1045],"rememory_after.jpg":[780,1045],"rememory_scene.jpg":[1600,1073],"og_brand_film.jpg":[1200,630],"portfolio_drone_coastal_overview.jpg":[1200,750],"logo.png":[512,512],"ai_service_landing.png":[1710,875],"route_plan_system.jpg":[1280,1024],"portfolio_wedding_studio_mood.jpg":[1280,720],"og_content.jpg":[1200,630],"portfolio_web_product_drop.png":[1710,875],"portfolio_web_shortform_a.png":[1710,875],"vr_canada.png":[1710,875],"portfolio_drone_farm_field.jpg":[960,540],"vibecoding_1.png":[1710,875],"portfolio_wedding_detail_sixcut.jpg":[960,540],"portfolio_automation_scope.jpg":[1200,750],"portfolio_web_shortform_b.png":[1710,875],"og_inquiry_agent.jpg":[1200,630],"card_consulting_photo.jpg":[1200,1200],"pawshare_landing.png":[1710,875],"vibecoding_2.png":[1710,875],"portfolio_drone_village_overview.jpg":[1100,619],"portfolio_drone_museum_exterior.jpg":[1200,750],"favicon.png":[64,64],"route_plan_mockups.jpg":[1280,1280],"og_drone.jpg":[1200,630],"og_ai_shortform.jpg":[1200,630],"og_homepage.jpg":[1200,630],"og_consulting.jpg":[1200,630],"portfolio_drone_facility_route_clean.jpg":[1200,470],"card_brand_film_photo.jpg":[1200,1200],"vibecoding_3.png":[1710,875],"portfolio_video_industrial_brand.jpg":[1200,750],"portfolio_content_product.jpg":[1200,750],"portfolio_drone_facility_route.jpg":[960,540],"portfolio_video_product_style.jpg":[1280,720],"symbol.png":[256,256],"portfolio_content_context.jpg":[1200,750],"portfolio_drone_resort_facility.jpg":[1200,750],"portfolio_video_shortform_main.jpg":[720,1280],"portfolio_content_ai_video.jpg":[1200,750],"portfolio_automation_portfolio.jpg":[1200,750],"portfolio_wedding_ring_detail.jpg":[1200,750],"portfolio_web_video_dark_v2.png":[1280,720],"og_wedding.jpg":[1200,630],"portfolio_web_ai_ops.png":[1710,875],"route_plan_actual.jpg":[1280,1252],"portfolio_automation_main.jpg":[1200,750],"portfolio_content_review.jpg":[1200,750],"route_plan_mobile.jpg":[789,1280],"portfolio_drone_night_exterior.jpg":[1200,750],"portfolio_web_beamish.png":[1710,875],"portfolio_web_regional_brand.png":[1710,875],"card_drone.jpg":[1080,1080],"portfolio_wedding_flower_detail.jpg":[1200,750],"portfolio_covers/drone_06.jpg":[1100,619],"portfolio_covers/beauty.jpg":[1280,720],"portfolio_covers/ai_kombucha.jpg":[640,1138],"portfolio_covers/automation_01.jpg":[1200,900],"portfolio_covers/content_05.jpg":[1280,720],"portfolio_covers/corp_03.jpg":[1280,720],"portfolio_covers/web_02.jpg":[1200,900],"portfolio_covers/video_04.jpg":[405,720],"portfolio_covers/wedding_06.jpg":[1200,900],"portfolio_covers/web_03.jpg":[1200,900],"portfolio_covers/video_05.jpg":[540,960],"portfolio_covers/ai_saemangeum.jpg":[640,1138],"portfolio_covers/corp_02.jpg":[1280,720],"portfolio_covers/content_04.jpg":[720,1280],"portfolio_covers/corp_09.jpg":[1280,720],"portfolio_covers/content_03.jpg":[1280,720],"portfolio_covers/corp_05.jpg":[1280,720],"portfolio_covers/site_sanjiro.jpg":[1280,720],"portfolio_covers/ai_lemondiet.jpg":[640,1138],"portfolio_covers/web_04.jpg":[1200,900],"portfolio_covers/web_05.jpg":[1200,900],"portfolio_covers/ai_01.jpg":[1280,720],"portfolio_covers/perlo_land.jpg":[1280,720],"portfolio_covers/automation_06.jpg":[1200,900],"portfolio_covers/content_02.jpg":[1280,720],"portfolio_covers/drone_01.jpg":[960,540],"portfolio_covers/wedding_01.jpg":[1280,720],"portfolio_covers/corp_08.jpg":[1280,720],"portfolio_covers/wedding_indoor.jpg":[1280,720],"portfolio_covers/wedding_02.jpg":[1200,900],"portfolio_covers/web_06.jpg":[1200,900],"portfolio_covers/corp_07.jpg":[1280,720],"portfolio_covers/content_01.jpg":[720,1280],"portfolio_covers/automation_05.jpg":[1200,900],"portfolio_covers/drone_02.jpg":[1100,619],"portfolio_covers/automation_04.jpg":[1200,900],"portfolio_covers/ai_esg_wind.jpg":[640,1138],"portfolio_covers/corp_06.jpg":[1280,720],"portfolio_covers/site_artist.jpg":[1280,720],"portfolio_covers/video_01.jpg":[1280,720],"portfolio_covers/ai_03.jpg":[1280,720],"portfolio_covers/wedding_03.jpg":[1200,900],"portfolio_covers/video_06.jpg":[960,540],"portfolio_covers/wedding_jeju_snap.jpg":[1280,720],"portfolio_covers/corp_01.jpg":[1280,720],"portfolio_covers/automation_03.jpg":[1200,900],"portfolio_covers/ai_game_ua.jpg":[405,720],"portfolio_covers/drone_04.jpg":[960,540],"portfolio_covers/wedding_04.jpg":[1200,900],"portfolio_covers/ai_superwater.jpg":[640,1138],"portfolio_covers/ai_nadaum.jpg":[640,1138],"portfolio_covers/ai_esg_future.jpg":[640,1138],"portfolio_covers/wedding_05.jpg":[1200,900],"portfolio_covers/drone_05.jpg":[1100,619],"portfolio_covers/content_06.jpg":[1200,900],"portfolio_covers/site_muscle.jpg":[1280,720],"portfolio_covers/site_vrsub.jpg":[1280,800],"portfolio_covers/site_workradar_ko.jpg":[1280,800],"portfolio_covers/site_workradar_en.jpg":[1280,800],"portfolio_covers/automation_02.jpg":[1200,900],"portfolio_covers/ai_05.jpg":[1280,720],"portfolio_covers/web_01.jpg":[1280,675],"logos/lg_uplus.png":[500,138],"logos/lions.png":[500,467],"logos/make_a_wish.png":[500,136],"portfolio_covers/ad_kombucha.jpg":[1080,1920],"portfolio_covers/ad_beauty_ugc.jpg":[720,1280],"portfolio_covers/ad_barojuyu.jpg":[720,1280],"portfolio_covers/jeju_jayeonin.jpg":[1200,900],"portfolio_covers/jeju_1min.jpg":[1200,900],"portfolio_covers/gaebyeok_shorts.jpg":[720,1280],"portfolio_covers/site_jayeonin.jpg":[1280,800],"portfolio_covers/site_livingshow.jpg":[1280,800],"portfolio_covers/site_jeuscorp.jpg":[1280,800],"cn/cn_card.jpg":[960,720],"portfolio_covers/site_vrsub_v2.jpg":[1280,800],"portfolio_covers/site_workradar_ko_v2.jpg":[1280,800],"portfolio_covers/site_workradar_en_v2.jpg":[1280,800],"portfolio_covers/site_regional_v2.jpg":[1280,800],"portfolio_covers/site_beamish_v2.jpg":[1280,800],"portfolio_covers/site_aiops_v2.jpg":[1280,800],"portfolio_covers/site_mimi_v2.jpg":[1280,800],"portfolio_covers/site_pawshare_v2.jpg":[1280,800],"portfolio_covers/site_artist_v2.jpg":[1280,800],"portfolio_covers/site_vrsub_v3.jpg":[1280,800],"portfolio_covers/site_workradar_ko_v3.jpg":[1280,800],"portfolio_covers/site_workradar_en_v3.jpg":[1280,800],"portfolio_covers/site_regional_v3.jpg":[1280,800],"portfolio_covers/site_beamish_v3.jpg":[1280,800],"portfolio_covers/site_aiops_v3.jpg":[1280,800],"portfolio_covers/site_mimi_v3.jpg":[1280,800],"portfolio_covers/site_pawshare_v3.jpg":[1280,800],"portfolio_covers/site_artist_v3.jpg":[1280,800],"portfolio_covers/mgmt_orenzzi_bangeo.jpg":[720,1280],"portfolio_covers/mgmt_ryuga_honbap.jpg":[720,1280],"portfolio_covers/mgmt_nammae_pairing.jpg":[720,1280],"portfolio_covers/mgmt_perlo_story.jpg":[720,1280],"portfolio_covers/mgmt_orenzzi_platter.jpg":[720,1280],"portfolio_covers/mgmt_ryuga_night.jpg":[720,1280],"portfolio_covers/mgmt_jayeonin_football.jpg":[720,1280],"portfolio_covers/mgmt_orenzzi_algorithm.jpg":[720,1280],"portfolio_covers/mgmt_gaebyeok_shorts.jpg":[720,1280]};
+const imgMeta = {"card_wedding.jpg":[1080,1080],"portfolio_video_esg_brand.jpg":[1200,750],"og_main.jpg":[1200,630],"portfolio_drone_wedding_wide.jpg":[960,540],"portfolio_drone_coast_cliff.jpg":[1100,619],"portfolio_wedding_beach_privacy.jpg":[960,540],"portfolio_automation_examples.jpg":[1200,750],"portfolio_drone_farm_terrace.jpg":[1280,720],"portfolio_content_reels_page.jpg":[540,960],"portfolio_automation_task_flow.jpg":[1200,750],"profile_symbol.png":[428,428],"portfolio_video_corporate_main.jpg":[1200,750],"card_ai_shortform_photo.jpg":[1200,1200],"portfolio_drone_coast_field.jpg":[1100,619],"portfolio_wedding_bouquet_lens.jpg":[1200,750],"muscle_booster.png":[1710,875],"portfolio_drone_grid_supplement.jpg":[960,540],"portfolio_automation_homepage_flow.jpg":[1200,750],"portfolio_drone_night_exterior_clean.jpg":[1200,750],"apple-touch-icon.png":[180,180],"videoroastery.png":[1710,875],"card_inquiry_agent_photo.jpg":[1200,1200],"danggeun_ad_homepage_ai_1080.jpg":[1080,1080],"portfolio_drone_topdown_garden.jpg":[960,540],"portfolio_drone_coastal_overview_clean.jpg":[960,600],"portfolio_content_request_form.jpg":[1200,750],"card_homepage.jpg":[1080,1080],"card_rememory.jpg":[1080,1080],"portfolio_covers/ai_nadaum_case.webp":[720,470],"rememory_before.jpg":[780,1045],"rememory_after.jpg":[780,1045],"rememory_scene.jpg":[1600,1073],"og_brand_film.jpg":[1200,630],"portfolio_drone_coastal_overview.jpg":[1200,750],"logo.png":[512,512],"ai_service_landing.png":[1710,875],"route_plan_system.jpg":[1280,1024],"portfolio_wedding_studio_mood.jpg":[1280,720],"og_content.jpg":[1200,630],"portfolio_web_product_drop.png":[1710,875],"portfolio_web_shortform_a.png":[1710,875],"vr_canada.png":[1710,875],"portfolio_drone_farm_field.jpg":[960,540],"vibecoding_1.png":[1710,875],"portfolio_wedding_detail_sixcut.jpg":[960,540],"portfolio_automation_scope.jpg":[1200,750],"portfolio_web_shortform_b.png":[1710,875],"og_inquiry_agent.jpg":[1200,630],"card_consulting_photo.jpg":[1200,1200],"pawshare_landing.png":[1710,875],"vibecoding_2.png":[1710,875],"portfolio_drone_village_overview.jpg":[1100,619],"portfolio_drone_museum_exterior.jpg":[1200,750],"favicon.png":[64,64],"route_plan_mockups.jpg":[1280,1280],"og_drone.jpg":[1200,630],"og_ai_shortform.jpg":[1200,630],"og_homepage.jpg":[1200,630],"og_consulting.jpg":[1200,630],"portfolio_drone_facility_route_clean.jpg":[1200,470],"card_brand_film_photo.jpg":[1200,1200],"vibecoding_3.png":[1710,875],"portfolio_video_industrial_brand.jpg":[1200,750],"portfolio_content_product.jpg":[1200,750],"portfolio_drone_facility_route.jpg":[960,540],"portfolio_video_product_style.jpg":[1280,720],"symbol.png":[256,256],"portfolio_content_context.jpg":[1200,750],"portfolio_drone_resort_facility.jpg":[1200,750],"portfolio_video_shortform_main.jpg":[720,1280],"portfolio_content_ai_video.jpg":[1200,750],"portfolio_automation_portfolio.jpg":[1200,750],"portfolio_wedding_ring_detail.jpg":[1200,750],"portfolio_web_video_dark_v2.png":[1280,720],"og_wedding.jpg":[1200,630],"portfolio_web_ai_ops.png":[1710,875],"route_plan_actual.jpg":[1280,1252],"portfolio_automation_main.jpg":[1200,750],"portfolio_content_review.jpg":[1200,750],"route_plan_mobile.jpg":[789,1280],"portfolio_drone_night_exterior.jpg":[1200,750],"portfolio_web_beamish.png":[1710,875],"portfolio_web_regional_brand.png":[1710,875],"card_drone.jpg":[1080,1080],"portfolio_wedding_flower_detail.jpg":[1200,750],"portfolio_covers/drone_06.jpg":[1100,619],"portfolio_covers/beauty.jpg":[1280,720],"portfolio_covers/ai_kombucha.jpg":[640,1138],"portfolio_covers/automation_01.jpg":[1200,900],"portfolio_covers/content_05.jpg":[1280,720],"portfolio_covers/corp_03.jpg":[1280,720],"portfolio_covers/web_02.jpg":[1200,900],"portfolio_covers/video_04.jpg":[405,720],"portfolio_covers/wedding_06.jpg":[1200,900],"portfolio_covers/web_03.jpg":[1200,900],"portfolio_covers/video_05.jpg":[540,960],"portfolio_covers/ai_saemangeum.jpg":[640,1138],"portfolio_covers/corp_02.jpg":[1280,720],"portfolio_covers/content_04.jpg":[720,1280],"portfolio_covers/corp_09.jpg":[1280,720],"portfolio_covers/content_03.jpg":[1280,720],"portfolio_covers/corp_05.jpg":[1280,720],"portfolio_covers/site_sanjiro.jpg":[1280,720],"portfolio_covers/ai_lemondiet.jpg":[640,1138],"portfolio_covers/web_04.jpg":[1200,900],"portfolio_covers/web_05.jpg":[1200,900],"portfolio_covers/ai_01.jpg":[1280,720],"portfolio_covers/perlo_land.jpg":[1280,720],"portfolio_covers/automation_06.jpg":[1200,900],"portfolio_covers/content_02.jpg":[1280,720],"portfolio_covers/drone_01.jpg":[960,540],"portfolio_covers/wedding_01.jpg":[1280,720],"portfolio_covers/corp_08.jpg":[1280,720],"portfolio_covers/wedding_indoor.jpg":[1280,720],"portfolio_covers/wedding_02.jpg":[1200,900],"portfolio_covers/web_06.jpg":[1200,900],"portfolio_covers/corp_07.jpg":[1280,720],"portfolio_covers/content_01.jpg":[720,1280],"portfolio_covers/automation_05.jpg":[1200,900],"portfolio_covers/drone_02.jpg":[1100,619],"portfolio_covers/automation_04.jpg":[1200,900],"portfolio_covers/ai_esg_wind.jpg":[640,1138],"portfolio_covers/corp_06.jpg":[1280,720],"portfolio_covers/site_artist.jpg":[1280,720],"portfolio_covers/video_01.jpg":[1280,720],"portfolio_covers/ai_03.jpg":[1280,720],"portfolio_covers/wedding_03.jpg":[1200,900],"portfolio_covers/video_06.jpg":[960,540],"portfolio_covers/wedding_jeju_snap.jpg":[1280,720],"portfolio_covers/corp_01.jpg":[1280,720],"portfolio_covers/automation_03.jpg":[1200,900],"portfolio_covers/ai_game_ua.jpg":[405,720],"portfolio_covers/drone_04.jpg":[960,540],"portfolio_covers/wedding_04.jpg":[1200,900],"portfolio_covers/ai_superwater.jpg":[640,1138],"portfolio_covers/ai_nadaum.jpg":[640,1138],"portfolio_covers/ai_esg_future.jpg":[640,1138],"portfolio_covers/wedding_05.jpg":[1200,900],"portfolio_covers/drone_05.jpg":[1100,619],"portfolio_covers/content_06.jpg":[1200,900],"portfolio_covers/site_muscle.jpg":[1280,720],"portfolio_covers/site_vrsub.jpg":[1280,800],"portfolio_covers/site_workradar_ko.jpg":[1280,800],"portfolio_covers/site_workradar_en.jpg":[1280,800],"portfolio_covers/automation_02.jpg":[1200,900],"portfolio_covers/ai_05.jpg":[1280,720],"portfolio_covers/web_01.jpg":[1280,675],"logos/lg_uplus.png":[500,138],"logos/lions.png":[500,467],"logos/make_a_wish.png":[500,136],"portfolio_covers/ad_kombucha.jpg":[1080,1920],"portfolio_covers/ad_beauty_ugc.jpg":[720,1280],"portfolio_covers/ad_barojuyu.jpg":[720,1280],"portfolio_covers/jeju_jayeonin.jpg":[1200,900],"portfolio_covers/jeju_1min.jpg":[1200,900],"portfolio_covers/gaebyeok_shorts.jpg":[720,1280],"portfolio_covers/site_jayeonin.jpg":[1280,800],"portfolio_covers/site_livingshow.jpg":[1280,800],"portfolio_covers/site_jeuscorp.jpg":[1280,800],"cn/cn_card.jpg":[960,720],"portfolio_covers/site_vrsub_v2.jpg":[1280,800],"portfolio_covers/site_workradar_ko_v2.jpg":[1280,800],"portfolio_covers/site_workradar_en_v2.jpg":[1280,800],"portfolio_covers/site_regional_v2.jpg":[1280,800],"portfolio_covers/site_beamish_v2.jpg":[1280,800],"portfolio_covers/site_aiops_v2.jpg":[1280,800],"portfolio_covers/site_mimi_v2.jpg":[1280,800],"portfolio_covers/site_pawshare_v2.jpg":[1280,800],"portfolio_covers/site_artist_v2.jpg":[1280,800],"portfolio_covers/site_vrsub_v3.jpg":[1280,800],"portfolio_covers/site_workradar_ko_v3.jpg":[1280,800],"portfolio_covers/site_workradar_en_v3.jpg":[1280,800],"portfolio_covers/site_regional_v3.jpg":[1280,800],"portfolio_covers/site_beamish_v3.jpg":[1280,800],"portfolio_covers/site_aiops_v3.jpg":[1280,800],"portfolio_covers/site_mimi_v3.jpg":[1280,800],"portfolio_covers/site_pawshare_v3.jpg":[1280,800],"portfolio_covers/site_artist_v3.jpg":[1280,800],"portfolio_covers/mgmt_nammae_pairing.jpg":[720,1280],"portfolio_covers/mgmt_perlo_story.jpg":[720,1280],"portfolio_covers/mgmt_jayeonin_football.jpg":[720,1280],"portfolio_covers/mgmt_gaebyeok_shorts.jpg":[720,1280]};
 // 섹션 헤더의 항목 수 표기 — 목록이 늘거나 줄면 표기도 따라간다(웨딩 제거 후 (06)이 남아 5개를 6개로 표기했던 자리).
 function secCount(listHtml) {
   var n = (String(listHtml).match(/class="en-svc[ "]/g) || []).length;
@@ -2497,22 +2497,17 @@ const managementFaq = [
   ["비용은 얼마인가요?", "가게마다 필요한 범위가 달라 맞춤 견적으로 안내합니다. 하고 싶은 것과 예산을 알려주시면 가능한 구성으로 회신드립니다."],
   ["제주 밖 가게도 되나요?", "찾아가 촬영하는 월 관리는 제주 중심입니다. 가진 사진·영상으로 만드는 콘텐츠는 전국 어디든 가능합니다."]
 ];
-// 월 관리 '운영 릴스' — 제주 가게 월 운영으로 만든 세로 릴스(2026-12-06, 맥미니 크몽_디벨롭_1126 정리본 → 720x1280 웹용)
-//   [파일키, 가게 · 지역, 릴스 이름]  영상 assets/portfolio_videos/mgmt_<키>.mp4 · 포스터 assets/portfolio_covers/mgmt_<키>.jpg
+// 월 관리 '운영 영상' — 운영 사례 카드와 같은 가게 영상만(2026-12-06, 맥미니 크몽_디벨롭_1126 정리본 → 720x1280 웹용)
+//   [파일키, 가게 · 지역, 영상 이름]  영상 assets/portfolio_videos/mgmt_<키>.mp4 · 포스터 assets/portfolio_covers/mgmt_<키>.jpg
+//   오렌찌·류가츠케멘 릴스는 형 판단으로 보류(12/6) — 팀허브 _팀허브/out/vr_management_1206/ 에 원본 사본 있음
 const managementReels = [
-  ["orenzzi_bangeo", "오렌찌 · 제주시 횟집", "방어 입고 릴스"],
-  ["ryuga_honbap", "류가츠케멘 · 제주시", "혼밥 다찌석 릴스"],
   ["nammae_pairing", "남매네 흑돼지 · 서귀포", "샤오홍슈 술 궁합 영상"],
   ["perlo_story", "페를로 · 안덕 이탈리안", "대표 인터뷰 쇼츠"],
-  ["orenzzi_platter", "오렌찌 · 제주시 횟집", "포장 모둠회 릴스"],
-  ["ryuga_night", "류가츠케멘 · 제주시", "제주의 밤 한 그릇 릴스"],
   ["jayeonin_football", "자연인 글램핑 · 제주시", "축구 중계 캠페인 릴스"],
-  ["orenzzi_algorithm", "오렌찌 · 제주시 횟집", "대표 출연 릴스"]
+  ["gaebyeok_shorts", "개벽선원 · 제주", "유튜브 쇼츠"]
 ];
 // 월 관리 '운영 사례' — /cases/ 정적 사례 중 가게 운영 건
 const managementCaseSlugs = ["seogwipo-black-pork-sns", "seogwipo-restaurant-china-tourist-content", "jeju-glamping-chinese-restaurant-sns", "jeju-house-presale-marketing", "seogwipo-italian-restaurant-marketing", "jeju-youtube-channel-management"];
-// 월 관리 '홍보영상·쇼츠' 월 — 1 대표(2x2) + 4칸
-const managementFilmImages = ["portfolio_covers/content_05.jpg", "portfolio_covers/content_02.jpg", "portfolio_covers/content_03.jpg", "portfolio_content_reels_page.jpg", "portfolio_covers/gaebyeok_shorts.jpg"];
 function managementReelTile([key, store, title]) {
   const src = asset(`portfolio_videos/mgmt_${key}.mp4`);
   return `<a class="portfolio-item ko-reel" href="${src}" data-video="${src}" aria-haspopup="dialog" data-category="content">
@@ -2521,26 +2516,19 @@ function managementReelTile([key, store, title]) {
             <span class="portfolio-meta"><small>${store}</small><strong>${title}</strong></span>
           </a>`;
 }
+// 12/6 정리: 무료 샘플 띠(히어로 버튼·순서 01과 중복)·1분제주 한 줄·가게 홍보영상 월(월 관리와 무관)·
+//   제주 업종별 칩 14개(푸터에 같은 링크 있음) 뺌. 설명 문장 → 명사구.
 function managementPage() {
-  const films = managementFilmImages.map((img) => portfolioWallItems.find((it) => it.image === img)).filter(Boolean).map((it, i) => ({ ...it, size: i === 0 ? "large" : "" }));
   const cases = managementCaseSlugs.map((slug) => projectCases.find((c) => c[0] === slug)).filter(Boolean);
-  const jeju = jejuIndustryLinks.map(([slug, label]) => `<a href="${routeHref(slug)}">${label}</a>`).join("");
   const body = `
         <section class="en-services">
           <div class="en-sec-head"><span>매달 하는 일</span><span>(04)</span></div>
           <div class="en-svc-list">${koSvcList([
-            ["01", "월 1회 촬영", "가게에 찾아가 메뉴·공간·사람을 한 번에 찍습니다."],
-            ["02", "릴스·카드뉴스", "그 촬영본으로 인스타그램·당근에 올릴 릴스와 카드뉴스를 만듭니다."],
-            ["03", "게시와 기록", "계정 세팅부터 게시까지 맡고, 월말에 조회·저장·문의 기록을 정리해 드립니다."],
-            ["04", "필요할 때 더", "예약 홈페이지, 중국인 관광객용 샤오홍슈 노트, 메뉴판·스티커 같은 인쇄물도 함께 맡습니다."]
+            ["01", "월 1회 촬영", "메뉴 · 공간 · 사람"],
+            ["02", "릴스 · 카드뉴스", "인스타그램 · 당근 게시용"],
+            ["03", "게시 · 기록", "계정 세팅 · 게시 · 월말 조회·저장·문의 기록"],
+            ["04", "필요할 때 더", "예약 홈페이지 · 샤오홍슈 노트 · 메뉴판·스티커"]
           ])}</div>
-        </section>
-
-        <section class="en-services" id="work">
-          <div class="en-sec-head"><span>제주 가게 운영 릴스</span><span>▶ 눌러서 재생</span></div>
-          <div class="ko-reel-grid">
-          ${managementReels.map(managementReelTile).join("")}
-          </div>
         </section>
 
         <section class="en-services ko-cases" id="cases">
@@ -2548,37 +2536,22 @@ function managementPage() {
           <div class="ko-case-rail">
           ${cases.map((c) => projectCaseCard(c)).join("")}
           </div>
-          <a class="ko-cases-more" href="/work/#cases"><span>프로젝트 사례 ${projectCases.length}건 전체 보기</span><b aria-hidden="true">→</b></a>
+        </section>
+
+        <section class="en-services" id="work">
+          <div class="en-sec-head"><span>운영 영상</span><span>▶ 눌러서 재생</span></div>
+          <div class="ko-reel-grid">
+          ${managementReels.map(managementReelTile).join("")}
+          </div>
         </section>
 
         <section class="en-services en-remote" id="how">
           <div class="en-sec-head"><span>시작하는 순서</span><span>(03)</span></div>
           <ol class="en-remote-steps">
-            <li><span class="en-remote-t">무료 샘플 컷 3장</span><span class="en-remote-d">가게 사진을 보내주시면 샘플 컷 3장을 먼저 만들어 드립니다.</span></li>
-            <li><span class="en-remote-t">첫 달 촬영</span><span class="en-remote-d">날짜를 잡아 찾아가 촬영하고, 첫 콘텐츠를 올립니다.</span></li>
-            <li><span class="en-remote-t">매달 반복</span><span class="en-remote-d">같은 흐름으로 3개월 단위로 진행합니다.</span></li>
+            <li><span class="en-remote-t">무료 샘플 컷 3장</span><span class="en-remote-d">가게 사진 → 샘플 컷 3장</span></li>
+            <li><span class="en-remote-t">첫 달 촬영</span><span class="en-remote-d">방문 촬영 · 첫 콘텐츠 게시</span></li>
+            <li><span class="en-remote-t">매달 반복</span><span class="en-remote-d">3개월 단위</span></li>
           </ol>
-        </section>
-
-        <a class="en-offer" href="${routeHref("free")}">
-          <span class="en-offer-k">이번 달 선착순 5팀 · 무료</span>
-          <span class="en-offer-t">사진 보내주시면 샘플 컷 3장을 무료로 먼저 만들어 드려요</span>
-          <span class="en-offer-x" aria-hidden="true">무료 샘플 컷 받기 ↗</span>
-        </a>
-
-        <section class="en-services">
-          <div class="en-sec-head"><span>1분제주에도 소개</span><span>(JEJU)</span></div>
-          <p class="ko-sec-lead">제주 정보 채널 1분제주 · 게시물 47편 <a href="https://jeju.videoroastery.com/" target="_blank" rel="noopener">1분제주 보기 ↗</a></p>
-        </section>
-
-        <section class="en-services" id="films">
-          <div class="en-sec-head"><span>가게 홍보영상 · 쇼츠</span><span>▶ 눌러서 재생</span></div>
-          ${portfolioWall(films, "detail-wall")}
-        </section>
-
-        <section class="en-services">
-          <div class="en-sec-head"><span>제주 업종별 안내</span><span>(14)</span></div>
-          <nav class="en-jeju-chips" aria-label="제주 업종별 안내">${jeju}</nav>
         </section>
 
         <section class="en-services" id="faq">
