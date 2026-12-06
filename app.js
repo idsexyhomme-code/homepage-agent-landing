@@ -273,7 +273,7 @@ const routeCardImages = {
   "ai-shortform": "card_ai_shortform_photo.jpg",
   "brand-film": "card_brand_film_photo.jpg",
   "inquiry-agent": "card_inquiry_agent_photo.jpg",
-  content: "portfolio_content_product.jpg",
+  content: "portfolio_covers/jeju_jayeonin.jpg",
   consulting: "card_consulting_photo.jpg"
 };
 
@@ -319,6 +319,9 @@ const caseStudies = [
   }
 ];
 const portfolioWallItems = [
+  // 2026-12-06 형 지시 정리('이미지만 있는 칸·퀄 낮은 것·가편본 빼'): 영상 없는 정적 칸 6(비타민C·제품 카드뉴스·숏폼 소재·
+  //   감귤 브랜드·감귤 건강식품·ESG 메시지 이미지), 레몬샷 다이어트 숏폼, 콤부차 가편본(kombucha_reel_11),
+  //   KINETIA 중복(product_board_reel_13, 'NETIA' 오기), 화장품 숏폼(저화질 content_reel_37), 뷰티 UGC(같은 컷 반복) 뺌.
   // 2026-09-02 교체 — 아이허브·「다음 획」·「馬, 시대를 잇다」는 프로토타입 미완본이라 전량 내리고(형 지시),
   //   아래 완성본 3편으로 대체. 〈귀양풀이〉도 완성 전이라 계속 비노출.
   ["portfolio_covers/ad_barojuyu.jpg", "ai", "AD", "GS칼텍스 바로주유 AI 광고 — 자체 기획", "ai-shortform", "wide"],
@@ -344,10 +347,6 @@ const portfolioWallItems = [
   ["portfolio_covers/site_muscle.jpg", "web", "WEB", "머슬부스터 — 운동 기록 앱", "homepage"],
   // AI FILM → ai-shortform / brand-film
   ["portfolio_covers/ad_kombucha.jpg", "ai", "AD", "콤부차 제품 광고", "ai-shortform"],
-  ["portfolio_covers/ad_beauty_ugc.jpg", "ai", "AD", "뷰티 UGC 광고", "ai-shortform"],
-  ["portfolio_video_corporate_main.jpg", "ai", "BRAND", "감귤 브랜드 영상", "brand-film"],
-  ["portfolio_video_industrial_brand.jpg", "ai", "BRAND", "감귤 건강식품 영상", "brand-film"],
-  ["portfolio_video_esg_brand.jpg", "ai", "BRAND", "ESG 메시지 영상", "brand-film"],
   ["portfolio_covers/ai_03.jpg", "ai", "AI FILM", "AI 제품 광고 영상", "ai-shortform"],
   ["portfolio_covers/ai_kombucha.jpg", "ai", "AI FILM", "AI 콤부차 제품 릴스", "ai-shortform"],
   ["portfolio_covers/ai_nadaum.jpg", "ai", "AI FILM", "AI 브랜드 캠페인", "ai-shortform"],
@@ -356,11 +355,8 @@ const portfolioWallItems = [
   ["portfolio_covers/ai_saemangeum.jpg", "ai", "AI FILM", "AI 재생에너지 영상", "ai-shortform"],
   ["portfolio_covers/ai_esg_future.jpg", "ai", "AI FILM", "AI ESG 메시지 영상", "ai-shortform"],
   ["portfolio_covers/ai_superwater.jpg", "ai", "AI FILM", "AI 건강음료 숏폼", "ai-shortform"],
-  ["portfolio_covers/ai_lemondiet.jpg", "ai", "AI FILM", "AI 다이어트 보충제 숏폼", "ai-shortform"],
   ["portfolio_covers/video_04.jpg", "ai", "AI FILM", "AI 기업 홍보 컷", "ai-shortform"],
   ["portfolio_covers/perlo_land.jpg", "ai", "BRAND", "페를로 인접 토지 매각 홍보영상 (서귀포)", "brand-film", "wide"],
-  ["portfolio_covers/video_05.jpg", "content", "CONTENT", "제품 릴스 컷", "content"],
-  ["portfolio_covers/video_06.jpg", "ai", "AD", "NETIA 제품 광고 컷", "content"],
   // DRONE → drone (정적컷은 월 후순위로 정렬됨 → 앞에 둬도 무방)
   // 영상 연결 — 앞 3개가 상세 오버뷰(대표/설명/활용 컷) → 강한 컷 우선
   // CONTENT → content
@@ -368,12 +364,8 @@ const portfolioWallItems = [
   ["portfolio_covers/jeju_jayeonin.jpg", "content", "CONTENT", "자연인 글램핑 — 추석·축구 중계 캠페인 (제주시)", "content", "wide"],
   ["portfolio_covers/jeju_1min.jpg", "content", "CONTENT", "1분제주 — 직접 운영하는 제주 정보 채널", "content"],
   ["portfolio_covers/gaebyeok_shorts.jpg", "content", "CONTENT", "개벽선원 — 유튜브 쇼츠·롱폼 채널 운영", "content"],
-  ["portfolio_content_product.jpg", "content", "CONTENT", "제품 카드뉴스 소재", "content"],
-  ["portfolio_content_ai_video.jpg", "content", "CONTENT", "AI 영상 카드", "content"],
-  ["portfolio_covers/content_01.jpg", "content", "CONTENT", "제품 상세 컷", "content"],
   ["portfolio_covers/content_02.jpg", "content", "CONTENT", "국수 전문점 홍보영상", "content"],
   ["portfolio_covers/content_03.jpg", "content", "CONTENT", "파스타 전문점 홍보영상", "content"],
-  ["portfolio_covers/content_04.jpg", "content", "CONTENT", "숏폼 소재 컷", "content"],
   ["portfolio_covers/content_05.jpg", "content", "CONTENT", "돼지고기 전문점 홍보영상", "content"],
   // SYSTEM → inquiry-agent (문의 자동화)
   ["portfolio_automation_main.jpg", "system", "SYSTEM", "홈페이지 이후 업무 자동화", "inquiry-agent"],
@@ -2647,7 +2639,7 @@ function workPage() {
   const groups = [
     ["w-management", "월 관리·콘텐츠", ["content"], "management"],
     ["w-video", "영상 제작", ["brand-film", "ai-shortform"], "video"],
-    ["w-web", "홈페이지·앱", ["homepage", "inquiry-agent"], "homepage"]
+    ["w-web", "홈페이지·앱", ["homepage"], "homepage"]
   ];
   const chips = groups.map(([id, t]) => `<a href="#${id}">${t}</a>`).join("");
   const caseChips = projectCaseCats.map(([k, t]) => `<a href="#c-${k}">${t} ${projectCases.filter((c) => c[1] === k).length}</a>`).join("");
@@ -2866,7 +2858,7 @@ const portfolioMedia = {
   // 25. 영상 썸네일 컷 — 외장하드 '모비' 제주 신창 풍차해안 석양 시네마틱 항공(시네마틱 컷이라 '영상 썸네일'에 적합) 재편집(20s, 16:9)
   // 26~28. 기업영상 칸 신규 추가(외장하드 납품본) — brand-film 페이지에 더 보여주기
   // 29~31. 기업영상 칸 추가(2차)
-  "portfolio_covers/perlo_land.jpg": "portfolio_videos/perlo_land_film.mp4",  // 페를로 인접 토지 매각 영상 최종 납품본(105s, 2026-11-11 메일 납품)
+  "portfolio_covers/perlo_land.jpg": "portfolio_videos/perlo_land_film.mp4?v=2",  // 페를로 인접 토지 매각 영상 최종 납품본(105s, 2026-11-11 메일 납품) — 12/6 끝 매각 문의 전화번호 흐림 처리
   // 32~34. 기업영상 칸 추가(3차)
   // ===== 홈페이지 포폴 칸 → 실제 라이브 사이트 연결(클릭 시 새 탭) =====
   "portfolio_covers/site_regional_v3.jpg": "https://shimmering-sunburst-27f1cd.netlify.app",      // 지역 브랜드형 → 제주 로컬 브랜드 30일 런치
