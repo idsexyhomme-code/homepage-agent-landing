@@ -628,13 +628,15 @@ const heroStatements = {
 };
 
 // 히어로 영상월 — 줄마다 '완전히 다른' 큐레이션 컷(줄 간 중복 0)으로 반복감 제거. 검증된 hero_wall/loops webp.
+// 2026-12-07 형 지시('젤 윗칸 영상 잘 좀 해') — 480x270 저화질·흐린 고기 클로즈업·웨딩·KINETIA·중복 컷 빼고,
+//   실촬영 원본에서 다시 뽑은 800x450 컷 18장(줄마다 6장, 줄 간 중복 0). 첫 칸 v2_01 = head preload와 짝.
 const heroWallRows = [
-  ["hero_wall/hw_07.webp","hero_wall/food_meat_clean.webp","hero_wall/hw_29.webp","hero_wall/corp_tower_clean.webp","hero_wall/hw_03.webp","hero_wall/product_ingredients.webp","hero_wall/hw_24.webp","hero_wall/hw_26.webp"],
-  ["hero_wall/hw_10.webp","hero_wall/hw_18.webp","hero_loops/loop_06.webp","hero_wall/hw_04.webp","hero_wall/hw_05_clean.webp","hero_wall/hw_11.webp","hero_loops/loop_08.webp","hero_wall/hw_23.webp","hero_wall/hw_02.webp"],
-  ["hero_wall/hw_30.webp","hero_wall/hw_20.webp","hero_wall/hw_08.webp","hero_loops/loop_05.webp","hero_wall/hw_21.webp","hero_loops/loop_02.webp","hero_wall/hw_06.webp","hero_loops/loop_03.webp","hero_loops/loop_07.webp"]
+  ["hero_wall/v2_01.webp","hero_wall/v2_02.webp","hero_wall/v2_03.webp","hero_wall/v2_04.webp","hero_wall/v2_05.webp","hero_wall/v2_06.webp"],
+  ["hero_wall/v2_07.webp","hero_wall/v2_08.webp","hero_wall/v2_12.webp","hero_wall/v2_09.webp","hero_wall/v2_11.webp","hero_wall/v2_10.webp"],
+  ["hero_wall/v2_13.webp","hero_wall/v2_14.webp","hero_wall/v2_15.webp","hero_wall/v2_16.webp","hero_wall/v2_17.webp","hero_wall/v2_18.webp"]
 ];
 function heroWallHtml() {
-  const tile = (pth, primary) => `<img class="en-tile" src="${asset(pth)}" alt="" loading="eager" decoding="async"${primary ? ' fetchpriority="high"' : ""} width="480" height="270" />`;
+  const tile = (pth, primary) => `<img class="en-tile" src="${asset(pth)}" alt="" loading="eager" decoding="async"${primary ? ' fetchpriority="high"' : ""} width="800" height="450" />`;
   // 첫 행 첫 타일만 fetchpriority=high — head의 preload와 짝지어 LCP 조기 발견.
   const row = (arr, first) => `<div class="en-wall-row">${arr.map((p, i) => tile(p, first && i === 0)).join("")}${arr.map((p) => tile(p)).join("")}</div>`;
   return `<div class="en-hero-wall" aria-hidden="true">${heroWallRows.map((r, i) => row(r, i === 0)).join("")}</div>`;
