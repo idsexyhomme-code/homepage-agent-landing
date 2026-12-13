@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>1분제주 · 산지로 · 비디오 로스터리</title>
-<meta name="description" content="1분제주 인스타·블로그·광고 문의, 택배 명단 정리 산지로, 제주 영상 제작 비디오 로스터리 링크 모음.">
+<title>1분제주 | 제주공항 운항 조회 · 여행 정보 · 광고 문의</title>
+<meta name="description" content="제주공항 출발·도착편을 조회하고 버스, 오일장, 한라산 정보를 찾아보세요. 1분제주 블로그와 광고 문의, 산지로, 비디오 로스터리도 여기 있어요.">
 <link rel="canonical" href="https://jeju.videoroastery.com/">
-<meta property="og:title" content="1분제주 · 산지로 · 비디오 로스터리">
-<meta property="og:description" content="제주 소식 1분제주 · 택배 명단 정리 산지로 · 제주 영상 제작 비디오 로스터리">
+<meta property="og:title" content="1분제주 | 제주공항 운항 조회 · 여행 정보 · 광고 문의">
+<meta property="og:description" content="제주공항 출발·도착편을 조회하고 버스, 오일장, 한라산 정보를 찾아보세요. 1분제주 블로그와 광고 문의, 산지로, 비디오 로스터리도 여기 있어요.">
 <meta property="og:image" content="https://videoroastery.com/assets/jeju/profile.webp">
 <meta property="og:url" content="https://jeju.videoroastery.com/">
 <meta name="theme-color" content="#123022">
 <link rel="icon" href="/assets/jeju/profile.webp">
 <style>
 @font-face{font-family:'Pretendard';src:url('/assets/fonts/PretendardVariable.subset.woff2') format('woff2');font-weight:100 900;font-display:swap}
-:root{--green:#123022;--green2:#1b4331;--cream:#f4efe6;--paper:#fffdf8;--ink:#2b2620;--mute:#8a7f6e;--tang:#f08a24;--line:rgba(52,46,38,.12);
+:root{--green:#123022;--green2:#1b4331;--cream:#f4efe6;--paper:#fffdf8;--ink:#2b2620;--mute:#706556;--tang:#f08a24;--line:rgba(52,46,38,.12);
 --sans:'Pretendard',-apple-system,'Apple SD Gothic Neo',sans-serif}
 *{box-sizing:border-box}
 html,body{overflow-x:hidden}
@@ -22,16 +22,53 @@ html{background:var(--green2)}
 body{margin:0;min-height:100vh;background:var(--green2) linear-gradient(180deg,var(--green) 0,var(--green2) 560px) no-repeat;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit;text-decoration:none}
 svg{display:block}
-.page{max-width:480px;margin:0 auto;padding:40px 16px 36px}
+.page{max-width:480px;margin:0 auto;padding:26px 16px calc(36px + env(safe-area-inset-bottom))}
 
-/* 프로필 */
-.head{text-align:center;color:var(--cream)}
-.avatar{width:88px;height:88px;border-radius:50%;border:3px solid var(--tang);display:block;margin:0 auto 12px;object-fit:cover;background:#fff}
-.head h1{font-size:21px;font-weight:800;margin:0;letter-spacing:-.02em}
-.head p{font-size:14.5px;line-height:1.55;margin:6px 0 0;opacity:.85}
-.social{display:flex;justify-content:center;gap:18px;margin:16px 0 0}
-.social a{color:var(--cream);opacity:.9;padding:4px}
-.social svg{width:24px;height:24px}
+/* 프로필과 바로가기 */
+:focus-visible{outline:3px solid #fca843;outline-offset:3px}
+[id]{scroll-margin-top:16px}
+.head{display:flex;align-items:center;gap:14px;color:var(--cream)}
+.avatar{width:62px;height:62px;border-radius:50%;display:block;object-fit:cover;background:var(--cream)}
+.head h1{font-size:24px;font-weight:800;margin:0;letter-spacing:-.035em}
+.head p{font-size:14px;line-height:1.45;margin:3px 0 0;color:#e1e7db}
+.social{display:flex;justify-content:center;gap:10px;margin:16px 0 0}
+.social a{color:var(--cream);display:grid;place-items:center;width:44px;height:44px}
+.social svg{width:22px;height:22px}
+.jump{display:flex;margin:15px 0;align-items:center;border-block:1px solid #ffffff30;color:var(--cream)}
+.jump a{flex:auto;text-align:center;padding:14px 0;font-size:14px;font-weight:650}
+.jump a+a{position:relative}
+.jump a+a:before{content:"";background:#ffffff30;height:13px;width:1px;position:absolute;left:0;top:calc(50% - 6px)}
+.jump a[href="#ad"]{color:#ffc17b}
+
+/* 제주공항 */
+.flight{background:var(--paper);border-radius:20px;color:var(--green);box-shadow:0 4px 0 #0002}
+.guide{display:block;position:relative;isolation:isolate;overflow:hidden;border-radius:20px 20px 0 0;padding:20px 18px 26px;background:linear-gradient(150deg,#fff5d8,#ffebc5 90%)}
+.guide .island{position:absolute;bottom:0;right:0;width:45%;max-width:190px;z-index:-1}
+.guide small{display:inline-block;font-size:13px;font-weight:750;color:#894515;letter-spacing:.015em}
+.guide b{display:block;font-size:clamp(19px,5.8vw,25px);line-height:1.24;letter-spacing:-.04em;margin:8px 0 16px}
+.guide .read{display:inline-flex;align-items:center;gap:9px;font-size:13px;font-weight:700;padding:10px 13px;background:var(--green);color:#fffdf8;border-radius:2em}
+.guide .read svg{width:15px;height:15px}
+.board{position:relative;border-top:1px dashed #c4bba7;padding:13px 16px 16px}
+.board:before,.board:after{content:"";position:absolute;top:-7px;width:14px;height:14px;border-radius:50%;background:#193e2e}
+.board:before{left:-7px}
+.board:after{right:-7px}
+.board p{margin:0 0 10px;font-size:13px;color:#635844;font-weight:600;text-align:center}
+.board div,.guides{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.board a{display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;background:#e7eee5;border-radius:12px;font-size:15px;font-weight:750}
+.board svg{width:20px;height:20px}
+.guides{margin-top:12px}
+.guides a{border-radius:14px;display:flex;align-items:center;gap:10px;color:var(--cream);background:#ffffff12;font-size:14px;font-weight:650;line-height:1.35;padding:8px;border:1px solid #ffffff29}
+.guides img{width:42px;height:42px;object-fit:cover;border-radius:8px}
+.guides a:last-child{grid-column:1/-1;font-weight:500;justify-content:center;min-height:44px;font-size:13px;background:transparent}
+a:hover,summary:hover{filter:brightness(.96)}
+@media(max-width:360px){
+  .page{padding-inline:12px}
+  .guide{padding-inline:15px}
+  .guide .island{width:41%}
+  .guides a{font-size:13px;gap:7px}
+  .guides img{width:36px;height:36px}
+  .jump a{font-size:13px}
+}
 
 /* 칸 제목 */
 h2{color:var(--cream);opacity:.75;font-size:13px;font-weight:700;text-align:center;margin:30px 0 12px;letter-spacing:.02em}
@@ -43,10 +80,13 @@ h2{color:var(--cream);opacity:.75;font-size:13px;font-weight:700;text-align:cent
 .link .th{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:11px;overflow:hidden;display:grid;place-items:center;background:var(--cream)}
 .link .th img{width:100%;height:100%;object-fit:cover}
 .link .th svg{width:22px;height:22px;color:var(--green)}
+.blog{margin-top:12px}
+.blog .th{background:#ffe6bb}
+.blog:after{content:"↗";position:absolute;right:20px;font-size:17px;color:#665f52}
 .link b{display:block;font-size:15.5px;font-weight:700;letter-spacing:-.01em}
 .link small{display:block;font-size:12.5px;color:var(--mute);margin-top:2px;line-height:1.4}
 .link.hot{outline:2px solid var(--tang);outline-offset:2px}
-.link.hot small{color:var(--tang);font-weight:600}
+.link.hot small{color:#904506;font-weight:600}
 
 /* 광고 문의: 단추를 누르면 그 자리에서 폼이 열림 */
 details.link{display:block;padding:0;text-align:left}
@@ -60,8 +100,8 @@ details[open].link summary::after{transform:translateY(-30%) rotate(225deg)}
 .menu li{font-size:13.5px;line-height:1.5;padding:9px 12px;border-radius:10px;background:var(--cream)}
 .menu b{color:var(--green);display:inline;font-size:inherit}
 form{display:grid;gap:10px}
-label{font-size:13px;font-weight:600;display:grid;gap:5px}
-input,select,textarea{font:inherit;font-size:15px;padding:12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
+label{font-size:13px;font-weight:600;display:grid;gap:5px;min-width:0}
+input,select,textarea{font:inherit;font-size:16px;min-width:0;padding:12px;border-radius:11px;border:1px solid var(--line);background:#fff;color:var(--ink);width:100%}
 textarea{min-height:90px;resize:vertical}
 .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 button{font:inherit;font-size:16px;font-weight:700;padding:15px;border:0;border-radius:14px;background:var(--green);color:var(--cream);cursor:pointer}
@@ -82,6 +122,7 @@ footer{text-align:center;font-size:12px;color:var(--cream);opacity:.55;padding:3
 <body>
 <!-- 아이콘 묶음: <use href="#i-..."> 로 불러 씀 -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 9.4 4.5 9l2.2 1.6h3.6L6.5 3h2.7l6.4 7.6h4.1c3.8 0 3.8 3.2 0 3.2h-4.1l-6.4 7.5H6.5l3.8-7.5H6.7l-2.2 1.6L2 15l1.5-2.8Z" fill="currentColor"/></symbol>
   <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></symbol>
   <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
   <symbol id="i-blog" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8.5h8M8 12h8M8 15.5h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
@@ -96,47 +137,61 @@ footer{text-align:center;font-size:12px;color:var(--cream);opacity:.55;padding:3
 
 <main class="page">
   <header class="head">
-    <img class="avatar" src="/assets/jeju/profile.webp" alt="1분제주">
-    <h1>1분제주</h1>
-    <p>제주 소식을 1분으로 정리합니다</p>
-    <nav class="social" aria-label="1분제주 채널">
-      <a href="https://www.instagram.com/1minute_jeju/" target="_blank" rel="noopener" aria-label="인스타그램"><svg><use href="#i-ig"/></svg></a>
-      <a href="https://blog.naver.com/kiwee1223" target="_blank" rel="noopener" aria-label="블로그"><svg><use href="#i-blog"/></svg></a>
-      <a href="https://www.youtube.com/@VideoRoastery-m9g" target="_blank" rel="noopener" aria-label="유튜브"><svg><use href="#i-yt"/></svg></a>
-      <a href="https://open.kakao.com/o/sqp6y8Bi" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅"><svg><use href="#i-talk"/></svg></a>
-    </nav>
+    <img class="avatar" src="/assets/jeju/profile.webp" alt="" width="62" height="62">
+    <div>
+      <h1>1분제주</h1>
+      <p>제주에 오기 전, 여기서 확인하세요.</p>
+    </div>
   </header>
+  <nav class="jump" aria-label="바로가기">
+    <a href="#travel">여행 정보</a>
+    <a href="#ad">광고·협업</a>
+    <a href="#sanjiro">산지로</a>
+    <a href="#video">영상 제작</a>
+  </nav>
 
-  <h2>산지로 · 택배 명단 정리</h2>
-  <div class="list">
-    <a class="link hot" href="https://sanjiro.kr/farmer?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
-      <span class="th"><img src="/assets/jeju/sanjiro_icon_b1.webp" alt=""></span>
-      <span><b>설치 없이 바로 쓰기</b><small>주문 글 붙여 넣으면 송장 엑셀로<br>가입 없이 60일 무료</small></span>
+  <section class="flight" aria-label="제주공항 운항 정보" id="airport">
+    <a class="guide" href="https://1minute-jeju.blogspot.com/2026/12/jeju-airport-flight-status.html?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links&amp;utm_content=airport_guide" target="_blank" rel="noopener">
+      <small>제주공항 · 지연과 결항 확인</small>
+      <b>내 항공편이<br>목록에 안 보이나요?</b>
+      <span class="read">조회 시간 바꾸는 법<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <svg class="island" viewBox="0 0 180 186" aria-hidden="true">
+        <circle cx="128" cy="81" r="39" fill="#ffad43"/>
+        <path d="M71 92h45m-28-6h15m45 10h32" stroke="#fff8df" stroke-width="5" stroke-linecap="round"/>
+        <path d="M27 60q42 15 91-22" stroke="#b66523" stroke-width="1.5" fill="none" stroke-dasharray="4 5" stroke-linecap="round"/>
+        <use href="#i-plane" x="116" y="13" width="39" height="39" transform="rotate(-27 135 32)"/>
+        <path d="M0 157Q41 142 76 108L88 106L94 110L112 108Q132 128 180 132V186H0Z" fill="#81a893"/>
+        <path d="M0 157Q30 149 57 140L93 134Q138 126 161 112L180 104V186H0Z" fill="#377865"/>
+        <path d="M0 159Q96 140 180 151V186H0Z" fill="#204e42"/>
+        <path fill="#5aaea5" d="M0 157h180v29H0Z"/>
+        <path d="M11 167h55m9-5h12m10 12h34m-96 4h43m69-13h28" stroke="#c6e2c7" stroke-width="2.5" stroke-linecap="round"/>
+        <path fill="#173c30" d="M111 186q27-19 37-13 13-11 32-12v25z"/>
+      </svg>
     </a>
-    <a class="link" href="https://sanjiro.kr/event/app?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
-      <span class="th"><svg><use href="#i-box"/></svg></span>
-      <span><b>택배 맡길 때 · 앱 없이 접수</b><small>조천·하다·표선 접수처 골라서 바로</small></span>
-    </a>
-    <!-- 2026-11-30: 갤럭시 Google Play 정식 출시(11/29) → 설치 파일(/g) 대신 플레이 스토어로. 순서도 sanjiro.kr 과 같게 Google Play 먼저. -->
-    <a class="link" href="https://play.google.com/store/apps/details?id=com.kiwee1223.till" target="_blank" rel="noopener">
-      <span class="th"><svg><use href="#i-android"/></svg></span>
-      <span><b>갤럭시 앱 받기</b><small>Google Play</small></span>
-    </a>
-    <a class="link" href="https://apps.apple.com/kr/app/id6776969764" target="_blank" rel="noopener">
-      <span class="th"><svg><use href="#i-apple"/></svg></span>
-      <span><b>아이폰 앱 받기</b><small>App Store</small></span>
-    </a>
+    <div class="board">
+      <p>한국공항공사 운항 조회</p>
+      <div>
+        <a href="https://www.airport.co.kr/jeju/cms/frCon/index.do?CONTENTS_NO=2&amp;MENU_ID=30" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane" transform="rotate(-26 12 12)"/></svg>제주 출발</a>
+        <a href="https://www.airport.co.kr/jeju/cms/frCon/index.do?CONTENTS_NO=1&amp;MENU_ID=30" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plane" transform="rotate(26 12 12)"/></svg>제주 도착</a>
+      </div>
+    </div>
+  </section>
+
+  <a class="link blog" href="https://1minute-jeju.blogspot.com/?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links&amp;utm_content=blog_home" target="_blank" rel="noopener">
+    <span class="th"><svg aria-hidden="true"><use href="#i-blog"/></svg></span>
+    <span><b>1분제주 블로그</b><small>제주 소식과 여행 정보 더 보기</small></span>
+  </a>
+
+  <h2 id="travel">인스타에서 본 여행 정보</h2>
+  <div class="guides">
+    <a href="https://www.instagram.com/p/DcyTlR4AcM2/" target="_blank" rel="noopener"><img src="/assets/jeju/bus.webp" alt="">버스로<br>제주 여행</a>
+    <a href="https://www.instagram.com/p/Dc3cehVAdVe/" target="_blank" rel="noopener"><img src="/assets/jeju/halla.webp" alt="">한라산<br>성판악 코스</a>
+    <a href="https://www.instagram.com/p/DdNkyc9Hcmd/" target="_blank" rel="noopener"><img src="/assets/jeju/oiljang.webp" alt="" loading="lazy">제주 오일장<br>9곳 장날</a>
+    <a href="https://www.instagram.com/reel/Dczy8dCEniF/" target="_blank" rel="noopener"><img src="/assets/jeju/udo.webp" alt="" loading="lazy">우도에 렌터카<br>가져갈 수 있나요?</a>
+    <a href="https://www.instagram.com/p/Dc3NKKiAVcO/" target="_blank" rel="noopener">지난 게시물 · 제주 여행비 환급 행사 ↗</a>
   </div>
 
-  <h2>비디오 로스터리 · 제주 영상 제작</h2>
-  <div class="list">
-    <a class="link" href="https://videoroastery.com/?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
-      <span class="th"><img src="/assets/jeju/vr_icon.webp" alt=""></span>
-      <span><b>작업 보기 · 견적 문의</b><small>매장 영상·릴스·드론·홈페이지</small></span>
-    </a>
-  </div>
-
-  <h2>1분제주</h2>
+  <h2>광고 문의와 현장 제보</h2>
   <div class="list">
     <details class="link" id="ad">
       <summary>
@@ -157,7 +212,7 @@ footer{text-align:center;font-size:12px;color:var(--cream);opacity:.55;padding:3
             <label>업종<select name="category"><option>카페·디저트</option><option>식당</option><option>숙소</option><option>체험·액티비티</option><option>행사·축제</option><option>쇼핑·상품</option><option>기타</option></select></label>
             <label>원하는 상품<select name="product"><option>피드 소개글</option><option>릴스</option><option>스토리</option><option>촬영 포함</option><option>아직 모르겠어요</option></select></label>
           </div>
-          <label>연락처 (전화 또는 이메일) *<input name="contact" required placeholder="010-0000-0000 / name@mail.com"></label>
+          <label>연락처 (전화 또는 이메일) *<input name="contact" required placeholder="전화번호 또는 이메일"></label>
           <label>희망 시기<input name="when" placeholder="예) 12월 셋째 주, 오픈일 맞춰서"></label>
           <label>하고 싶은 이야기<textarea name="message" placeholder="가게 위치, 알리고 싶은 메뉴·이벤트, 인스타 계정 등"></textarea></label>
           <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
@@ -176,13 +231,33 @@ footer{text-align:center;font-size:12px;color:var(--cream);opacity:.55;padding:3
     </a>
   </div>
 
-  <h2>저장해두면 쓸 데 있는 글</h2>
+  <h2 id="sanjiro">산지로 · 택배 명단 정리</h2>
   <div class="list">
-    <a class="link" href="https://www.instagram.com/p/DcyTlR4AcM2/" target="_blank" rel="noopener"><span class="th"><img src="/assets/jeju/bus.webp" alt="" loading="lazy"></span><span><b>렌터카 없이 버스로 다니는 법</b></span></a>
-    <a class="link" href="https://www.instagram.com/p/Dc3cehVAdVe/" target="_blank" rel="noopener"><span class="th"><img src="/assets/jeju/halla.webp" alt="" loading="lazy"></span><span><b>한라산 성판악, 이 표 하나면 끝</b></span></a>
-    <a class="link" href="https://www.instagram.com/p/DdNkyc9Hcmd/" target="_blank" rel="noopener"><span class="th"><img src="/assets/jeju/oiljang.webp" alt="" loading="lazy"></span><span><b>제주 오일장 9곳 날짜</b></span></a>
-    <a class="link" href="https://www.instagram.com/reel/Dczy8dCEniF/" target="_blank" rel="noopener"><span class="th"><img src="/assets/jeju/udo.webp" alt="" loading="lazy"></span><span><b>우도, 렌터카 갖고 가면 안 되는 이유</b></span></a>
-    <a class="link" href="https://www.instagram.com/p/Dc3NKKiAVcO/" target="_blank" rel="noopener"><span class="th"><img src="/assets/jeju/tamna.webp" alt="" loading="lazy"></span><span><b>제주에서 쓴 돈 10만원 돌려받기</b></span></a>
+    <a class="link hot" href="https://sanjiro.kr/farmer?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
+      <span class="th"><img src="/assets/jeju/sanjiro_icon_b1.webp" alt=""></span>
+      <span><b>설치 없이 바로 쓰기</b><small>주문 글 붙여 넣으면 송장 엑셀로<br>가입 없이 60일 무료</small></span>
+    </a>
+    <a class="link" href="https://sanjiro.kr/event/app?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
+      <span class="th"><svg><use href="#i-box"/></svg></span>
+      <span><b>택배 맡길 때 · 앱 없이 접수</b><small>조천·하다·표선 접수처 골라서 바로</small></span>
+    </a>
+    <!-- 2026-11-30: 갤럭시 Google Play 정식 출시(11/29) → 설치 파일(/g) 대신 플레이 스토어로. 순서도 sanjiro.kr 과 같게 Google Play 먼저. -->
+    <a class="link" href="https://play.google.com/store/apps/details?id=com.kiwee1223.till" target="_blank" rel="noopener">
+      <span class="th"><svg><use href="#i-android"/></svg></span>
+      <span><b>갤럭시 앱 받기</b><small>Google Play</small></span>
+    </a>
+    <a class="link" href="https://apps.apple.com/kr/app/id6776969764" target="_blank" rel="noopener">
+      <span class="th"><svg><use href="#i-apple"/></svg></span>
+      <span><b>아이폰 앱 받기</b><small>App Store</small></span>
+    </a>
+  </div>
+
+  <h2 id="video">비디오 로스터리 · 제주 영상 제작</h2>
+  <div class="list">
+    <a class="link" href="https://videoroastery.com/?utm_source=1minute_jeju&amp;utm_medium=linktree&amp;utm_campaign=jeju_links" target="_blank" rel="noopener">
+      <span class="th"><img src="/assets/jeju/vr_icon.webp" alt=""></span>
+      <span><b>작업 보기 · 견적 문의</b><small>매장 영상·릴스·드론·홈페이지</small></span>
+    </a>
   </div>
 
   <h2>산지로 · 비디오 로스터리 채널</h2>
@@ -194,14 +269,32 @@ footer{text-align:center;font-size:12px;color:var(--cream);opacity:.55;padding:3
     <a href="https://blog.naver.com/idsexyhomme" target="_blank" rel="noopener"><svg><use href="#i-blog"/></svg>비디오 로스터리 블로그</a>
   </nav>
 
+    <nav class="social" aria-label="1분제주 채널">
+      <a href="https://www.instagram.com/1minute_jeju/" target="_blank" rel="noopener" aria-label="인스타그램"><svg><use href="#i-ig"/></svg></a>
+      <a href="https://blog.naver.com/kiwee1223" target="_blank" rel="noopener" aria-label="1분제주 네이버 블로그"><svg><use href="#i-blog"/></svg></a>
+      <a href="https://www.youtube.com/@VideoRoastery-m9g" target="_blank" rel="noopener" aria-label="유튜브"><svg><use href="#i-yt"/></svg></a>
+      <a href="https://open.kakao.com/o/sqp6y8Bi" target="_blank" rel="noopener" aria-label="카카오톡 오픈채팅"><svg><use href="#i-talk"/></svg></a>
+    </nav>
   <footer>1분제주 · 산지로 · 비디오 로스터리</footer>
 </main>
 <script>
 // 홈페이지 문의폼과 같은 Web3Forms 키 사용(공개용 키). 실패하면 메일 앱으로 폴백.
 const FORM_KEY = "7996b1d4-cae4-4184-af39-b9022fb22f3a";
 const FALLBACK_MAIL = "kiwee1223@gmail.com";
-// 예전 주소(#ad)로 들어오면 광고 문의를 펼쳐 둔다
-if (location.hash === "#ad") document.getElementById("ad").open = true;
+// 인스타에서 #을 경로로 변환할 때는 ?open=ad를 공유한다. 페이지 안에서 누른 링크가 우선이다.
+function openAd() {
+  const requested = location.hash || new URLSearchParams(location.search).get("open");
+  if (requested !== "#ad" && requested !== "ad") return;
+  const ad = document.getElementById("ad");
+  ad.open = true;
+  ad.scrollIntoView({ block: "start" });
+}
+openAd();
+window.addEventListener("hashchange", openAd);
+// 이미 #ad로 온 뒤 접어도 상단 바로가기로 다시 열 수 있다.
+document.querySelector('.jump a[href="#ad"]').addEventListener("click", () => {
+  document.getElementById("ad").open = true;
+});
 const form = document.getElementById("adForm");
 form.addEventListener("submit", async (e) => {
   e.preventDefault();
