@@ -17,12 +17,12 @@
 })();
 
 // ── 검색광고 전환 추적 (네이버 검색광고 프리미엄 로그분석 + Google Ads) ──
-// 광고 계정 개설 후 아래 ID만 채우면 활성화. 비어 있으면 아무 스크립트도 주입하지 않음.
+// 비디오로스터리 견적·상담 양식 전송 완료. Google Ads의 공개 태그 식별자.
 // 프로덕션 도메인 게이트는 initAnalytics와 동일(로컬·프리뷰에서 전환이 잡히지 않도록).
 const AD_TRACKING = {
   naverWa: "",      // 네이버 검색광고 > 도구 > 프리미엄 로그분석 > 공통 스크립트의 wcs_add["wa"] 값 (예: "s_1a2b3c4d5e")
-  googleAw: "",     // Google Ads 전환 ID (예: "AW-123456789")
-  googleLabel: ""   // Google Ads 전환 라벨 (예: "AbCdEfGhIj-1234567890")
+  googleAw: "AW-17291250142",
+  googleLabel: "T0IZCP6ZxdEdEN6TjrVA"
 };
 // 광고 유입 파라미터 — UTM + 네이버 검색광고 자동 추적 파라미터(n_*) + Google gclid.
 // 첫 착지에서 sessionStorage에 보관해, 다른 페이지로 이동한 뒤 문의해도 "어느 키워드·광고에서 왔는지"가 메일에 남도록.
@@ -56,7 +56,7 @@ function storedAdParams() {
     ns.onload = () => { try { if (window.wcs && typeof window.wcs_do === "function") window.wcs_do(); } catch (e) { /* 무시 */ } };
     document.head.appendChild(ns);
   }
-  if (AD_TRACKING.googleAw) {
+  if (AD_TRACKING.googleAw && AD_TRACKING.googleLabel) {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     const gs = document.createElement("script");
@@ -64,7 +64,7 @@ function storedAdParams() {
     gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(AD_TRACKING.googleAw);
     document.head.appendChild(gs);
     window.gtag("js", new Date());
-    window.gtag("config", AD_TRACKING.googleAw);
+    window.gtag("config", AD_TRACKING.googleAw, { allow_ad_personalization_signals: false });
   }
 })();
 // SPA 페이지 전환마다 네이버 로그분석에 방문 1건 추가(최초 로드는 스크립트 onload에서 처리)
@@ -93,7 +93,7 @@ function fireAdConversion(eventName) {
 // ── 전환 계측 — 문의/견적 제출·CTA 클릭을 Clarity 커스텀 이벤트 + Vercel 이벤트로 기록 ──
 // (방문/이탈만 잡던 분석에 "몇 명이 실제 문의로 전환됐나"를 더함. 프로덕션에서만 초기화됨=분석과 동일 게이트)
 function trackEvent(name, meta) {
-  if (/_sent$/.test(name)) fireAdConversion(name);
+  if (["inquiry_consult_sent", "inquiry_quote_sent", "inquiry_i18n_sent"].includes(name)) fireAdConversion(name);
   try {
     if (typeof window.clarity === "function") {
       window.clarity("event", name);
@@ -3191,7 +3191,7 @@ async function submitInquiry({ subject, body, name, replyto }) {
       })
     });
     const data = await res.json().catch(() => ({}));
-    return !!(res.ok && data && data.success);
+    return !!(res.ok && data && data.success === true);
   } catch (e) {
     return false;
   }
@@ -3232,6 +3232,7 @@ function setupConsultForm() {
   const subject = "[Video Roastery] AI 활용 컨설팅 사전 질문지";
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (form.querySelector('button[type="submit"]:disabled')) return;
     trackEvent("inquiry_consult", { from: location.pathname });
     const submitBtn = form.querySelector('button[type="submit"]');
     if (INQUIRY_FORM_KEY && submitBtn) { submitBtn.dataset.label = submitBtn.textContent; submitBtn.disabled = true; submitBtn.textContent = "보내는 중…"; }
@@ -3364,6 +3365,7 @@ function setupQuoteForm() {
   });
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (form.querySelector('button[type="submit"]:disabled')) return;
     // 공백만 넣은 필수 칸은 브라우저 검사를 통과하므로 여기서 비우고 다시 검사(빈 접수 방지)
     const blank = Array.from(form.querySelectorAll("[required]")).filter((f) => !f.value.trim());
     if (blank.length) { blank.forEach((f) => { f.value = ""; }); form.reportValidity(); return; }
@@ -3489,6 +3491,7 @@ function setupI18nForm() {
   };
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (form.querySelector('button[type="submit"]:disabled')) return;
     trackEvent("inquiry_i18n", { from: location.pathname });
     const btn = form.querySelector('button[type="submit"]');
     if (INQUIRY_FORM_KEY && btn) { btn.dataset.label = btn.textContent; btn.disabled = true; btn.textContent = c.sending; }
