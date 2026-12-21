@@ -3330,6 +3330,37 @@ function quoteForm(opts = {}) {
   `;
 }
 
+// Estimate page only. Keep the customer's free text separate from package choices.
+function setupEstimateOptions(form) {
+  if (currentSlug() !== "estimate") return () => "";
+  const items = [
+    ["AI 제품영상", "사진이나 제품 상세페이지를 바탕으로 제품의 특징을 보여주는 광고 영상을 만듭니다.", "제품 사진 · 강조할 특징 · 게시할 곳"],
+    ["숏폼 시리즈", "하나의 주제를 릴스와 쇼츠 여러 편으로 나눠 구성합니다.", "필요한 편수 · 편당 길이 · 발행 주기"],
+    ["기업 홍보영상", "회사 소개서와 기존 영상을 활용해 사업과 성과를 소개합니다.", "회사 소개서 · 상영 대상 · 행사 일정"],
+    ["영상 후반작업", "보유하신 촬영본을 편집하고 자막과 그래픽을 더합니다.", "원본 분량 · 완성본 길이 · 자막 범위"]
+  ];
+  const box = document.createElement("div");
+  box.className = "consult-field";
+  box.style.gridColumn = "1 / -1";
+  box.innerHTML = '<label for="vr-project">어떤 작업을 계획하고 계세요?</label>' +
+    '<select id="vr-project" aria-describedby="vr-scope"><option value="">직접 작성하거나 유형 선택</option>' +
+    items.map(([name]) => '<option>' + name + '</option>').join("") + '</select>' +
+    '<div id="vr-scope" aria-live="polite" style="line-height:1.6;font-size:14px;margin-top:8px;word-break:keep-all"></div>';
+  form.prepend(box);
+  const select = box.querySelector("select");
+  const service = form.elements.qn_service;
+  let previous = "";
+  function update() {
+    const item = items.find(([name]) => name === select.value);
+    if (!service.value.trim() || service.value === previous) service.value = select.value;
+    previous = select.value;
+    box.lastElementChild.textContent = item ? item[1] + " 문의하실 때 알려주세요 — " + item[2] : "작업 유형을 선택하면 견적에 필요한 자료를 안내해 드립니다.";
+  }
+  select.addEventListener("change", update);
+  update();
+  return () => select.value;
+}
+
 function setupQuoteForm() {
   const form = document.querySelector("#quote-form");
   if (!form) return;
@@ -3337,9 +3368,11 @@ function setupQuoteForm() {
     trackEvent("outcome_quote_click", { from: location.pathname });
   });
   const land = adLandingPages[currentSlug()] || {}; // 광고·농장 랜딩의 폼 문구 덮어쓰기(없으면 공용 그대로)
+  const selectedProject = setupEstimateOptions(form);
   const questions = quoteQuestionsFor(land.formFields);
   const buildBody = () => {
     const lines = [land.formIntro || "안녕하세요. 제작 견적 요청드립니다.", ""];
+    if (selectedProject()) lines.push("제작 유형", "→ " + selectedProject(), "");
     questions.forEach(([name, label]) => {
       const field = form.elements[name];
       const value = ((field && field.value) || "").trim();
