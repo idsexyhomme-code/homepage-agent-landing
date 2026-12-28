@@ -48,6 +48,14 @@ section{display:contents}small{order:-3;font-size:11px}h1,h2{order:-2;font-size:
 figure{order:-1;margin-bottom:14px}.portrait{padding:0;background:#e2e8de}.portrait video{width:min(68%,26vh);min-width:163px}
 h3{margin:16px 0 7px;font-size:13px}p{font-size:15px;line-height:1.5}.cuts a{padding:13px 1px;font-size:15px;gap:6px;grid-template-columns:51px 1fr 14px}
 footer{font-size:14px;flex-wrap:wrap}footer span{display:none}}
+
+.reels{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding:38px 0;border-bottom:1px solid #b8c5bc}
+.reels figure,.wide figure{display:block}
+.reels video{aspect-ratio:9/16;object-fit:cover;width:100%;box-shadow:0 9px 25px #17342521}
+.wide{display:grid;grid-template-columns:repeat(2,1fr);gap:34px 24px;padding:38px 0 50px}
+figcaption{margin-top:11px;font-size:16px;font-weight:680;letter-spacing:-.04em;color:#102e25}
+.sec{font:600 12px ui-monospace,SFMono-Regular,monospace;letter-spacing:.025em;color:#086844;padding-top:34px;margin:0}
+@media(max-width:750px){.reels{grid-template-columns:repeat(2,1fr);gap:12px;padding:20px 0}.wide{grid-template-columns:1fr;gap:26px;padding:20px 0 34px}figcaption{font-size:15px}}
 </style>
 </head>
 <body>
@@ -56,14 +64,25 @@ footer{font-size:14px;flex-wrap:wrap}footer span{display:none}}
 <nav aria-label="사이트"><a href="/work/">작업</a></nav>
 </header>
 <main>
-<article id="interview">
-<figure class="portrait"><video src="/assets/portfolio_videos/talking_nammae_owner.mp4" poster="/assets/portfolio_covers/talking_nammae_owner.jpg" controls playsinline preload="metadata"></video></figure>
-<section>
-<small>INTERVIEW REEL</small>
-<h1>남매네 흑돼지 <br>대표 인터뷰</h1>
-</section>
-</article>
+<h1 style="margin:34px 0 0">인터뷰 영상</h1>
+<p class="sec">INTERVIEW REELS</p>
+<div class="reels">
+<figure><video src="/assets/portfolio_videos/talking_nammae_owner.mp4" poster="/assets/portfolio_covers/talking_nammae_owner.jpg" controls playsinline preload="metadata"></video><figcaption>남매네 흑돼지 · 대표 인터뷰 1</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_nammae_owner2.mp4" poster="/assets/portfolio_covers/talking_nammae_owner2.jpg" controls playsinline preload="none"></video><figcaption>남매네 흑돼지 · 대표 인터뷰 2</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_nammae_location.mp4" poster="/assets/portfolio_covers/talking_nammae_location.jpg" controls playsinline preload="none"></video><figcaption>남매네 흑돼지 · 신시가지점 위치</figcaption></figure>
+</div>
+<p class="sec">INTERVIEW FILMS</p>
+<div class="wide">
+<figure><video src="/assets/portfolio_videos/talking_ats_passenger.mp4" poster="/assets/portfolio_covers/talking_ats_passenger.jpg" controls playsinline preload="none"></video><figcaption>ATS · 여객운송 인터뷰</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_keco.mp4" poster="/assets/portfolio_covers/talking_keco.jpg" controls playsinline preload="none"></video><figcaption>한국환경공단 제주지사 · 직원 인터뷰</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_peterpetter.mp4" poster="/assets/portfolio_covers/talking_peterpetter.jpg" controls playsinline preload="none"></video><figcaption>나는 기업인이다 · 피터페터</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_ecojfood.mp4" poster="/assets/portfolio_covers/talking_ecojfood.jpg" controls playsinline preload="none"></video><figcaption>나는 기업인이다 · 에코제이푸드</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_hallasan.mp4" poster="/assets/portfolio_covers/talking_hallasan.jpg" controls playsinline preload="none"></video><figcaption>나는 기업인이다 · 한라산아래첫마을</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_ats_ground.mp4" poster="/assets/portfolio_covers/talking_ats_ground.jpg" controls playsinline preload="none"></video><figcaption>ATS · 지상조업 인터뷰</figcaption></figure>
+<figure><video src="/assets/portfolio_videos/talking_honeyglobal.mp4" poster="/assets/portfolio_covers/talking_honeyglobal.jpg" controls playsinline preload="none"></video><figcaption>꿀로벌컴퍼니 · 대표 인터뷰</figcaption></figure>
+</div>
 </main>
 <footer><b>비디오로스터리</b><span>SELECTED EDITS</span><a href="/estimate/">문의</a></footer>
+<script>/*pauseOthers*/const vs=[...document.querySelectorAll("video")];vs.forEach(v=>v.addEventListener("play",()=>vs.forEach(o=>o!==v&&o.pause())));</script>
 </body>
 </html>
